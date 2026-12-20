@@ -1,0 +1,17 @@
+# Changelog
+
+Semua perubahan penting pada proyek KerjaJambi dicatat di file ini.
+
+## [1.1.0] - 2026-12-20
+
+### Ditambahkan
+- Service `App\Services\Promo\EcosystemPromoService` untuk membangun tautan WebsiteJambi dengan parameter UTM (`utm_source=kerjajambi`, `utm_medium=internal_promo`, `utm_campaign=websitejambi_promo`, `utm_content={placement}`), tautan WhatsApp konsultasi tanpa membocorkan PII pengirim, serta penawaran dinamis sesuai status website perusahaan dan nominal order.
+- Komponen Blade `resources/views/components/ecosystem-promo-card.blade.php` dengan varian `compact` dan `wide` untuk penempatan di halaman pasang loker, halaman sukses, halaman tracking, dan halaman Tentang Kami.
+- Pengaturan admin baru pada `App\Filament\Pages\SettingsPage` dan `Database\Seeders\SettingSeeder`: `ecosystem_promo_enabled` dan `ecosystem_websitejambi_whatsapp`.
+- Blok penawaran layanan WebsiteJambi dan catatan potongan invoice pada PDF invoice (`App\Services\Pdf\InvoicePdfService` dan `resources/views/pdf/invoice.blade.php`).
+- Halaman admin `Changelog & Versi` (`App\Filament\Pages\ChangelogPage`) dan indikator `Versi Website` pada dashboard admin (`App\Filament\Widgets\OperationalInsightsStatsWidget`).
+- Unit test `tests/Unit/Services/EcosystemPromoServiceTest.php` dan feature test `tests/Feature/Public/EcosystemPromoTest.php`.
+
+### Diubah
+- Halaman `/pasang-loker`, `/pasang-loker/sukses`, dan `/tracking/{code}` kini menampilkan blok promo kontekstual WebsiteJambi berbasis status `company->website` dan paket berbayar.
+- Footer pada `resources/views/layouts/app.blade.php` dan halaman `/tentang-kami` (`resources/views/pages/about.blade.php`) kini menyertakan tautan atribusi serta penawaran jasa pembuatan website dengan parameter `utm_content=footer` dan `utm_content=about_page`.
