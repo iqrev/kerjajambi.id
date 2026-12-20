@@ -60,7 +60,7 @@ class SettingsPage extends Page
             'ad_slot_article_detail_enabled' => Setting::isAdSlotEnabled('article_detail'),
             'seo_site_title' => (string) Setting::getValue('seo_site_title', 'KerjaJambi | Lowongan Kerja Provinsi Jambi Terbaru & Terpercaya'),
             'seo_meta_description' => (string) Setting::getValue('seo_meta_description', ''),
-            'contact_email' => (string) Setting::getValue('contact_email', 'halo@kerjajambi.com'),
+            'contact_email' => (string) Setting::getValue('contact_email', 'halo@kerjajambi.id'),
             'contact_whatsapp' => (string) Setting::getValue('contact_whatsapp', '6281270001234'),
             'contact_address' => (string) Setting::getValue('contact_address', 'Kota Jambi, Provinsi Jambi'),
             'ecosystem_websitejambi_url' => (string) Setting::getValue('ecosystem_websitejambi_url', config('kerjajambi.ecosystem.websitejambi_url')),

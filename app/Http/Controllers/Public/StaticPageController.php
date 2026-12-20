@@ -84,7 +84,7 @@ class StaticPageController extends Controller
                 'description' => 'Informasi kontak resmi KerjaJambi oleh PT Swarnatech Solutions Indonesia untuk pertanyaan lowongan, kemitraan, dan pelaporan.',
                 'canonical' => route('pages.contact'),
             ],
-            'contactEmail' => (string) Setting::getValue('contact_email', 'halo@kerjajambi.com'),
+            'contactEmail' => (string) Setting::getValue('contact_email', 'halo@kerjajambi.id'),
             'contactWhatsapp' => (string) Setting::getValue('contact_whatsapp', '6281270001234'),
             'contactAddress' => (string) Setting::getValue('contact_address', 'Kota Jambi, Provinsi Jambi'),
         ]);

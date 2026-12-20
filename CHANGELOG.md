@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek KerjaJambi dicatat di file ini.
 
+## [1.1.1] - 2026-12-20
+
+### Diubah
+- Memperbarui alamat email kontak resmi default dari `halo@kerjajambi.com` menjadi `halo@kerjajambi.id` pada `SettingSeeder`, `SettingsPage`, `StaticPageController`, dan `.env.example`.
+
 ## [1.1.0] - 2026-12-20
 
 ### Ditambahkan
