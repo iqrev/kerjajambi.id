@@ -124,6 +124,7 @@ kerjajambi/
 | Method | URI | Handler | Akses / Rate Limit | Catatan SEO & Privasi |
 |---|---|---|---|---|
 | `GET` | `/` | `HomeController@index` | Publik | Indexable, meta canonical, sticky sponsor rails pada layar 1600 px atau lebih |
+| `GET` | `/maintenance` | `MaintenancePageController` | Publik saat mode aktif | Halaman khusus berstatus 503; URL publik lain diarahkan ke sini |
 | `GET` | `/admin/homepage-sponsor-rails` | `HomeSponsorRailsPage` | Admin | Panel kiri dan kanan dikelola terpisah |
 | `GET` | `/admin/settings` | `SettingsPage` | Admin | Toggle mode maintenance untuk halaman publik |
 | `GET` | `/loker` | `JobListingController@index` | Publik | 7 filter query string, pagination 15 |

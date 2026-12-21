@@ -26,7 +26,12 @@ class MaintenanceModeTest extends TestCase
             ->assertHasNoErrors();
 
         $this->assertTrue(Setting::isMaintenanceEnabled());
-        $this->get('/')->assertServiceUnavailable()->assertSee('KerjaJambi sedang dalam pemeliharaan');
+        $this->get('/')->assertRedirect(route('pages.maintenance'));
+        $this->get('/loker')->assertRedirect(route('pages.maintenance'));
+        $this->get('/maintenance')
+            ->assertServiceUnavailable()
+            ->assertSee('Pemeliharaan sistem')
+            ->assertSee('KerjaJambi sedang dalam pemeliharaan');
         $this->actingAs($admin)->get('/admin')->assertOk();
 
         Livewire::actingAs($admin)
@@ -37,5 +42,6 @@ class MaintenanceModeTest extends TestCase
 
         $this->assertFalse(Setting::isMaintenanceEnabled());
         $this->get('/')->assertOk();
+        $this->get('/maintenance')->assertRedirect(route('home'));
     }
 }

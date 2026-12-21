@@ -2,6 +2,12 @@
 
 Semua perubahan penting pada proyek KerjaJambi dicatat di file ini.
 
+## [1.2.6] - 2026-12-21
+
+### Diubah
+- Pengunjung diarahkan ke halaman `/maintenance` khusus saat mode pemeliharaan aktif.
+- Halaman maintenance berdiri sendiri tanpa navigasi dan footer situs.
+
 ## [1.2.5] - 2026-12-21
 
 ### Ditambahkan

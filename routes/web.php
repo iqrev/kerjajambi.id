@@ -8,6 +8,7 @@ use App\Http\Controllers\Public\ArticleController;
 use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\JobDetailController;
 use App\Http\Controllers\Public\JobListingController;
+use App\Http\Controllers\Public\MaintenancePageController;
 use App\Http\Controllers\Public\SponsorRedirectController;
 use App\Http\Controllers\Public\StaticPageController;
 use App\Http\Controllers\Seo\RobotsController;
@@ -17,6 +18,8 @@ use App\Http\Middleware\EnsureSiteIsOperational;
 use App\Models\District;
 use App\Models\JobCategory;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/maintenance', MaintenancePageController::class)->name('pages.maintenance');
 
 Route::middleware(EnsureSiteIsOperational::class)->group(function (): void {
     Route::get('/', [HomeController::class, 'index'])->name('home');

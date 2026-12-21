@@ -15,15 +15,6 @@ class EnsureSiteIsOperational
             return $next($request);
         }
 
-        return response()
-            ->view('pages.maintenance', [
-                'seo' => [
-                    'title' => 'KerjaJambi Sedang Dalam Pemeliharaan',
-                    'description' => 'KerjaJambi sedang menjalani pemeliharaan. Silakan kembali beberapa saat lagi.',
-                    'canonical' => url()->current(),
-                    'robots' => 'noindex, nofollow',
-                ],
-            ], Response::HTTP_SERVICE_UNAVAILABLE)
-            ->header('Retry-After', '3600');
+        return redirect()->route('pages.maintenance', status: Response::HTTP_FOUND);
     }
 }
