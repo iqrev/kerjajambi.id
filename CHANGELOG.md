@@ -2,6 +2,12 @@
 
 Semua perubahan penting pada proyek KerjaJambi dicatat di file ini.
 
+## [1.1.9] - 2026-12-21
+
+### Diperbaiki
+- Menambahkan kolom hitungan tayangan artikel agar statistik dashboard admin tidak gagal memuat.
+- Mencatat tayangan setiap kali artikel terbit dibuka.
+
 ## [1.1.8] - 2026-12-20
 
 ### Diperbaiki

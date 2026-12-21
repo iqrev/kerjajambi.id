@@ -50,6 +50,8 @@ class ArticleController extends Controller
             abort(404);
         }
 
+        $article->increment('views_count');
+
         $relatedArticles = Article::query()
             ->published()
             ->where('id', '!=', $article->id)

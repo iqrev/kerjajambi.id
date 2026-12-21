@@ -24,6 +24,7 @@ class Article extends Model
         'status',
         'published_at',
         'author_id',
+        'views_count',
     ];
 
     protected function casts(): array
@@ -32,6 +33,7 @@ class Article extends Model
             'category' => ArticleCategory::class,
             'status' => ArticleStatus::class,
             'published_at' => 'datetime',
+            'views_count' => 'integer',
         ];
     }
 
