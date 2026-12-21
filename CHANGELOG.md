@@ -2,6 +2,12 @@
 
 Semua perubahan penting pada proyek KerjaJambi dicatat di file ini.
 
+## [1.1.8] - 2026-12-20
+
+### Diperbaiki
+- Seeder konten production membuat kategori yang dipakai lowongan lokal sebelum menyimpan lowongan.
+- Pesan relasi yang tidak cocok menyebut jenis dan slug relasi yang hilang.
+
 ## [1.1.7] - 2026-12-20
 
 ### Ditambahkan

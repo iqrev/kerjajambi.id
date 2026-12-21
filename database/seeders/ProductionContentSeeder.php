@@ -23,6 +23,10 @@ class ProductionContentSeeder extends Seeder
         $data = json_decode((string) file_get_contents($dataPath), true, 512, JSON_THROW_ON_ERROR);
 
         DB::transaction(function () use ($data): void {
+            foreach ($data['categories'] as $item) {
+                JobCategory::query()->updateOrCreate(['slug' => $item['slug']], $item);
+            }
+
             $districtIds = District::query()->pluck('id', 'slug');
             $categoryIds = JobCategory::query()->pluck('id', 'slug');
             $companyIds = [];
@@ -42,8 +46,16 @@ class ProductionContentSeeder extends Seeder
                 $districtSlug = $item['district'];
                 unset($item['company'], $item['category'], $item['district']);
 
-                if (! isset($companyIds[$companySlug], $categoryIds[$categorySlug], $districtIds[$districtSlug])) {
-                    throw new RuntimeException("Relasi data lowongan tidak ditemukan untuk slug {$item['slug']}.");
+                if (! isset($companyIds[$companySlug])) {
+                    throw new RuntimeException("Perusahaan '{$companySlug}' tidak ditemukan untuk lowongan '{$item['slug']}'.");
+                }
+
+                if (! isset($categoryIds[$categorySlug])) {
+                    throw new RuntimeException("Kategori '{$categorySlug}' tidak ditemukan untuk lowongan '{$item['slug']}'.");
+                }
+
+                if (! isset($districtIds[$districtSlug])) {
+                    throw new RuntimeException("Kecamatan '{$districtSlug}' tidak ditemukan untuk lowongan '{$item['slug']}'.");
                 }
 
                 Job::query()->updateOrCreate(

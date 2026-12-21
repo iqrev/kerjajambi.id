@@ -703,6 +703,98 @@
             "verification_status": "unverified"
         }
     ],
+    "categories": [
+        {
+            "name": "Keuangan & Akuntansi",
+            "slug": "keuangan-akuntansi",
+            "icon": null,
+            "seo_title": null,
+            "seo_description": null,
+            "intro_content": null,
+            "sort_order": 16,
+            "is_active": true
+        },
+        {
+            "name": "Pemasaran & Penjualan",
+            "slug": "pemasaran-penjualan",
+            "icon": null,
+            "seo_title": null,
+            "seo_description": null,
+            "intro_content": null,
+            "sort_order": 13,
+            "is_active": true
+        },
+        {
+            "name": "Teknik & Operasional",
+            "slug": "teknik-operasional",
+            "icon": null,
+            "seo_title": null,
+            "seo_description": null,
+            "intro_content": null,
+            "sort_order": 11,
+            "is_active": true
+        },
+        {
+            "name": "Admin",
+            "slug": "admin",
+            "icon": "file-text",
+            "seo_title": "Lowongan Kerja Admin Jambi Terbaru",
+            "seo_description": "Info loker admin kantor, admin toko, dan administrasi keuangan terbaru di Jambi.",
+            "intro_content": "Kumpulan lowongan staf administrasi, admin toko, kasir kantor, dan operasional untuk lulusan SMA/SMK hingga sarjana di Kota Jambi.",
+            "sort_order": 2,
+            "is_active": true
+        },
+        {
+            "name": "Pendidikan & Pelatihan",
+            "slug": "pendidikan-pelatihan",
+            "icon": null,
+            "seo_title": null,
+            "seo_description": null,
+            "intro_content": null,
+            "sort_order": 18,
+            "is_active": true
+        },
+        {
+            "name": "Pelayanan Pelanggan",
+            "slug": "pelayanan-pelanggan",
+            "icon": null,
+            "seo_title": null,
+            "seo_description": null,
+            "intro_content": null,
+            "sort_order": 14,
+            "is_active": true
+        },
+        {
+            "name": "IT / Teknologi",
+            "slug": "it-teknologi",
+            "icon": "laptop",
+            "seo_title": "Lowongan Kerja IT dan Teknologi di Jambi",
+            "seo_description": "Lowongan IT support, web developer, teknisi jaringan, dan staf sistem informasi di Jambi.",
+            "intro_content": "Lowongan bidang teknologi informasi di Jambi, mulai dari IT support, teknisi jaringan, hingga pengembang web dan aplikasi.",
+            "sort_order": 8,
+            "is_active": true
+        },
+        {
+            "name": "Pertambangan",
+            "slug": "pertambangan",
+            "icon": null,
+            "seo_title": null,
+            "seo_description": null,
+            "intro_content": null,
+            "sort_order": 15,
+            "is_active": true
+        },
+        {
+            "name": "Rumah Sakit",
+            "slug": "rumah-sakit",
+            "icon": null,
+            "seo_title": null,
+            "seo_description": null,
+            "intro_content": null,
+            "sort_order": 17,
+            "is_active": true
+        }
+    ],
     "jobs": [
         {
             "company": "bursa-efek-indonesia-idx-jambi",
