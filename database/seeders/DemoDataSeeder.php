@@ -22,10 +22,6 @@ class DemoDataSeeder extends Seeder
 {
     public function run(): void
     {
-        if (app()->isProduction()) {
-            return;
-        }
-
         $districts = District::query()->pluck('id', 'slug');
         $categories = JobCategory::query()->pluck('id', 'slug');
 
@@ -52,7 +48,7 @@ class DemoDataSeeder extends Seeder
                 'address' => 'Jl. Jenderal Sudirman No. 88, Thehok, Jambi Selatan',
                 'phone' => '081274001102',
                 'email' => 'rekrutmen@batanghariniaga.co.id',
-                'website' => 'https://batanghariniaga.example.com',
+                'website' => null,
                 'verification_status' => CompanyVerificationStatus::Verified,
                 'description' => 'Perusahaan distribusi bahan pangan dan kebutuhan toko wilayah Provinsi Jambi.',
             ],
@@ -105,7 +101,7 @@ class DemoDataSeeder extends Seeder
                 'address' => 'Jl. H. Agus Salim No. 19, Kota Baru, Kota Jambi',
                 'phone' => '081274001107',
                 'email' => 'career@swarnasistem.id',
-                'website' => 'https://swarnasistem.example.com',
+                'website' => null,
                 'verification_status' => CompanyVerificationStatus::Verified,
                 'description' => 'Perusahaan pengembang perangkat lunak dan integrasi jaringan bisnis lokal Jambi.',
             ],
@@ -352,8 +348,8 @@ class DemoDataSeeder extends Seeder
                 'salary_min' => 3200000,
                 'salary_max' => 4200000,
                 'salary_disclosed' => true,
-                'apply_method' => ApplyMethod::ExternalUrl,
-                'apply_url' => 'https://swarnasistem.example.com/karier/it-support',
+                'apply_method' => ApplyMethod::Email,
+                'apply_contact' => 'career@swarnasistem.id',
                 'status' => JobStatus::Published,
                 'is_verified' => true,
                 'is_featured' => false,
@@ -706,18 +702,20 @@ class DemoDataSeeder extends Seeder
             );
         }
 
-        Sponsor::query()->updateOrCreate(
-            [
-                'name' => 'WebsiteJambi | Jasa Pembuatan Website Perusahaan & Usaha',
-                'placement' => SponsorPlacement::Homepage,
-            ],
-            [
-                'destination_url' => config('kerjajambi.ecosystem.websitejambi_url', 'https://websitejambi.com'),
-                'start_at' => now()->subDay(),
-                'end_at' => now()->addDays(60),
-                'price' => 500000,
-                'status' => SponsorStatus::Active,
-            ]
-        );
+        if (! app()->isProduction()) {
+            Sponsor::query()->updateOrCreate(
+                [
+                    'name' => 'WebsiteJambi | Jasa Pembuatan Website Perusahaan & Usaha',
+                    'placement' => SponsorPlacement::Homepage,
+                ],
+                [
+                    'destination_url' => config('kerjajambi.ecosystem.websitejambi_url', 'https://websitejambi.com'),
+                    'start_at' => now()->subDay(),
+                    'end_at' => now()->addDays(60),
+                    'price' => 500000,
+                    'status' => SponsorStatus::Active,
+                ]
+            );
+        }
     }
 }

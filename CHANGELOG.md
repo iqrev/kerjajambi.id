@@ -2,6 +2,12 @@
 
 Semua perubahan penting pada proyek KerjaJambi dicatat di file ini.
 
+## [1.1.5] - 2026-12-20
+
+### Diubah
+- Seeder lowongan dapat dijalankan di production agar data lowongan terverifikasi tersedia; data sponsor tetap tidak di-seed di production.
+- Menghapus URL placeholder `.example.com` dari data perusahaan dan lowongan.
+
 ## [1.1.4] - 2026-12-20
 
 ### Diperbaiki
