@@ -497,10 +497,12 @@
                         id="job_requirements"
                         wire:model="requirements"
                         rows="3"
+                        placeholder="Tulis satu syarat per baris. Contoh: Minimal pendidikan S1"
                         required
                         @error('requirements') aria-invalid="true" aria-describedby="job_req_err" @enderror
                         class="mt-1.5 w-full rounded-[8px] border border-[#CBD5E1] bg-white p-3 text-sm text-ink"
                     ></textarea>
+                    <p class="mt-1 text-xs text-muted">Setiap baris akan tampil sebagai poin di halaman lowongan.</p>
                     @error('requirements')
                         <p id="job_req_err" class="mt-1 text-[13px] text-danger">{{ $message }}</p>
                     @enderror

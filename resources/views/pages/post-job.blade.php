@@ -667,9 +667,10 @@
                                             id="pj-requirements"
                                             rows="3"
                                             x-model.trim="form.requirements"
-                                            placeholder="Kualifikasi, pengalaman, dan keahlian yang dibutuhkan"
+                                            placeholder="Tulis satu syarat per baris&#10;Contoh: Minimal pendidikan S1&#10;Pengalaman kerja 2 tahun"
                                             class="mt-1.5 w-full rounded-[8px] border border-[#CBD5E1] bg-white p-3 text-sm text-ink placeholder:text-muted"
                                         ></textarea>
+                                        <p class="mt-1 text-xs text-muted">Tulis satu syarat per baris agar mudah dibaca.</p>
                                         <p x-show="errors.requirements" x-text="errors.requirements" class="mt-1 text-xs text-danger"></p>
                                     </div>
 

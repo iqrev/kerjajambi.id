@@ -186,9 +186,18 @@
                     @endif
 
                     @if ($job->requirements)
+                        @php
+                            $requirementPoints = collect(preg_split('/\r\n|\r|\n/', trim($job->requirements)))
+                                ->map(fn (string $point): string => trim(preg_replace('/^[\s•*]+/', '', $point)))
+                                ->filter();
+                        @endphp
                         <div class="border-t border-border pt-5">
                             <h3 class="text-base font-semibold text-ink">Kualifikasi dan Persyaratan</h3>
-                            <div class="mt-2 whitespace-pre-line text-sm leading-relaxed text-[#334155]">{{ $job->requirements }}</div>
+                            <ul class="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[#334155]">
+                                @foreach ($requirementPoints as $point)
+                                    <li>{{ $point }}</li>
+                                @endforeach
+                            </ul>
                         </div>
                     @endif
 

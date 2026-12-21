@@ -234,7 +234,9 @@ class JobResource extends Resource
                             ->rows(3),
                         Textarea::make('requirements')
                             ->label('Kualifikasi')
-                            ->rows(3),
+                            ->rows(4)
+                            ->placeholder("Satu kualifikasi per baris\nContoh: Minimal pendidikan S1\nPengalaman kerja 2 tahun")
+                            ->helperText('Tulis satu syarat per baris. Setiap baris akan tampil sebagai poin.'),
                     ]),
                             ]),
 

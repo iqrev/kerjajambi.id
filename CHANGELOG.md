@@ -2,6 +2,12 @@
 
 Semua perubahan penting pada proyek KerjaJambi dicatat di file ini.
 
+## [1.2.1] - 2026-12-21
+
+### Diubah
+- Kualifikasi lowongan ditampilkan sebagai daftar poin berdasarkan baris input.
+- Form admin dan form pemasangan lowongan memberi petunjuk untuk menulis satu kualifikasi per baris.
+
 ## [1.2.0] - 2026-12-21
 
 ### Ditambahkan
