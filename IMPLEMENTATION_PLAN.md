@@ -429,7 +429,7 @@ Seluruh fitur AI dan proteksi privasi CV lulus test penuh.
 
 1. `SponsorResource` di Filament khusus Admin.
 2. Komponen `<x-sponsor-slot placement="..." />`: maks 1 sponsor aktif per placement sesuai rentang tanggal, label `Sponsor`, tanpa popup.
-3. Komponen `<x-ecosystem-partner partner="..." />` berlabel `Partner` (maks 1 per area): WebsiteJambi di `/pasang-loker` & sukses, Amerta Photography di `/panduan-melamar` & status CV selesai, Manokos khusus lowongan Mendalo / Jambi Luar Kota.
+3. Halaman `/panduan-melamar` memakai `<x-sponsor-slot placement="career_info" />` sebagai kartu Partner dinamis yang dikelola melalui tabel Sponsor & Partner, dengan maksimal satu partner aktif dan CTA kerja sama saat slot kosong.
 
 ### Verifikasi Selesai
 - Feature test rentang tanggal sponsor, batas 1 promo kontekstual per area, dan targeting Manokos khusus Mendalo.

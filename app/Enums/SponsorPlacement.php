@@ -21,7 +21,7 @@ enum SponsorPlacement: string
             self::JobListing => 'Sidebar Daftar Loker',
             self::JobDetail => 'Sidebar Detail Loker',
             self::ArticleDetail => 'Halaman Blog & Artikel',
-            self::CareerInfo => 'Informasi Karier',
+            self::CareerInfo => 'Panduan Melamar',
         };
     }
 
@@ -30,7 +30,8 @@ enum SponsorPlacement: string
         return match ($this) {
             self::Homepage, self::JobListingTop, self::ArticleDetail => '728 x 90 px',
             self::JobListingInFeed => '728 x 120 px',
-            self::JobListing, self::JobDetail, self::CareerInfo => '300 x 250 px',
+            self::JobListing, self::JobDetail => '300 x 250 px',
+            self::CareerInfo => '728 x 120 px',
         };
     }
 

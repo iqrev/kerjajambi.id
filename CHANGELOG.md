@@ -2,6 +2,14 @@
 
 Semua perubahan penting pada proyek KerjaJambi dicatat di file ini.
 
+## [1.2.2] - 2026-12-21
+
+### Ditambahkan
+- Pengelolaan partner di halaman Panduan Melamar melalui tabel Sponsor & Partner, termasuk kolom deskripsi, input logo dan banner, serta CTA kerja sama saat slot kosong.
+
+### Diubah
+- Halaman Panduan Melamar menampilkan maksimal satu partner aktif dari placement `career_info`.
+
 ## [1.2.1] - 2026-12-21
 
 ### Diubah

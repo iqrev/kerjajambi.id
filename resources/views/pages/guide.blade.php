@@ -31,25 +31,7 @@
                 </p>
             </section>
 
-            <aside class="rounded-[10px] border border-border bg-surface p-5">
-                <span class="inline-block rounded border border-border bg-white px-2 py-0.5 text-[11px] font-medium text-[#475569]">
-                    Partner
-                </span>
-                <h2 class="mt-2 text-base font-semibold text-ink">Butuh Pasfoto atau Foto Lamaran Rapi?</h2>
-                <p class="mt-1 text-sm text-[#475569]">
-                    Amerta Photography melayani sesi pasfoto lamaran kerja dan foto profil profesional di Jambi.
-                </p>
-                <div class="mt-4">
-                    <a
-                        href="{{ $amertaUrl }}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex min-h-[44px] items-center justify-center rounded-[8px] border border-border bg-white px-4 text-sm font-medium text-ink hover:bg-[#F1F5F9]"
-                    >
-                        Lihat Layanan Amerta Photography
-                    </a>
-                </div>
-            </aside>
+            <x-sponsor-slot placement="career_info" />
         </div>
     </div>
 </x-layouts.app>

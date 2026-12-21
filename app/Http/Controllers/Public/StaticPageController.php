@@ -27,7 +27,6 @@ class StaticPageController extends Controller
                 'description' => 'Panduan praktis menyiapkan CV, mengirim pesan lamaran via WhatsApp atau email, dan mengenali ciri lowongan penipuan.',
                 'canonical' => route('pages.guide'),
             ],
-            'amertaUrl' => (string) Setting::getValue('ecosystem_amerta_url', config('kerjajambi.ecosystem.amerta_url')),
         ]);
     }
 

@@ -715,5 +715,18 @@ class DemoDataSeeder extends Seeder
                 'status' => SponsorStatus::Active,
             ]
         );
+
+        Sponsor::query()->updateOrCreate(
+            ['placement' => SponsorPlacement::CareerInfo],
+            [
+                'name' => 'Amerta Photography',
+                'description' => 'Melayani sesi pasfoto lamaran kerja dan foto profil profesional di Jambi.',
+                'destination_url' => 'https://instagram.com/amertaphotography',
+                'start_at' => now()->subDay(),
+                'end_at' => now()->addYear(),
+                'price' => 0,
+                'status' => SponsorStatus::Active,
+            ]
+        );
     }
 }

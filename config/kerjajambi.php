@@ -2,7 +2,7 @@
 
 return [
     'app' => [
-        'version' => env('APP_VERSION', '1.2.1'),
+        'version' => env('APP_VERSION', '1.2.2'),
     ],
 
     'ai' => [
@@ -55,7 +55,6 @@ return [
 
     'ecosystem' => [
         'websitejambi_url' => env('ECOSYSTEM_WEBSITEJAMBI_URL', 'https://websitejambi.com'),
-        'amerta_url' => env('ECOSYSTEM_AMERTA_URL', 'https://instagram.com/amertaphotography'),
         'manokos_url' => env('ECOSYSTEM_MANOKOS_URL', 'https://manokos.com'),
     ],
 ];

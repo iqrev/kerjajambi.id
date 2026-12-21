@@ -10,7 +10,9 @@ use BackedEnum;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -41,9 +43,26 @@ class SponsorResource extends Resource
         return $schema
             ->components([
                 TextInput::make('name')
-                    ->label('Nama Sponsor')
+                    ->label('Nama Sponsor atau Partner')
                     ->required()
                     ->maxLength(160),
+                Textarea::make('description')
+                    ->label('Informasi Sponsor atau Partner')
+                    ->rows(3)
+                    ->maxLength(1000)
+                    ->columnSpanFull(),
+                FileUpload::make('logo')
+                    ->label('Logo Sponsor atau Partner')
+                    ->disk('public')
+                    ->directory('sponsors')
+                    ->image()
+                    ->maxSize(2048),
+                FileUpload::make('banner')
+                    ->label('Banner Sponsor atau Partner')
+                    ->disk('public')
+                    ->directory('sponsors')
+                    ->image()
+                    ->maxSize(2048),
                 Select::make('placement')
                     ->label('Penempatan')
                     ->options(collect(SponsorPlacement::cases())->mapWithKeys(fn (SponsorPlacement $p) => [$p->value => $p->label()]))
@@ -80,7 +99,7 @@ class SponsorResource extends Resource
             ->defaultSort('start_at', 'desc')
             ->columns([
                 TextColumn::make('name')
-                    ->label('Nama Sponsor')
+                    ->label('Nama Sponsor atau Partner')
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('placement')

@@ -3129,6 +3129,18 @@
             "end_at": "2027-12-20 02:22:30",
             "price": 0,
             "status": "active"
+        },
+        {
+            "name": "Amerta Photography",
+            "description": "Melayani sesi pasfoto lamaran kerja dan foto profil profesional di Jambi.",
+            "logo": null,
+            "banner": null,
+            "destination_url": "https://instagram.com/amertaphotography",
+            "placement": "career_info",
+            "start_at": "2026-12-20 00:00:00",
+            "end_at": "2027-12-20 00:00:00",
+            "price": 0,
+            "status": "active"
         }
     ]
 }

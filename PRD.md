@@ -1055,6 +1055,7 @@ Slot sponsor:
 Data sponsor:
 
 - Nama sponsor.
+- Deskripsi sponsor atau partner.
 - Logo.
 - Banner.
 - Destination URL.
@@ -1062,6 +1063,8 @@ Data sponsor:
 - Start date.
 - End date.
 - Status.
+
+Placement Career information digunakan untuk kartu Partner pada halaman Panduan Melamar. Tampilkan maksimal satu data aktif. Jika tidak ada data sponsor atau partner aktif pada placement tersebut, tampilkan CTA kerja sama.
 
 ### Ecosystem Integration
 
@@ -1634,6 +1637,7 @@ Admin dan moderator.
 
 - id
 - name
+- description
 - logo
 - banner
 - destination_url

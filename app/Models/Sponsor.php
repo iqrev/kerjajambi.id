@@ -15,6 +15,7 @@ class Sponsor extends Model
 
     protected $fillable = [
         'name',
+        'description',
         'logo',
         'banner',
         'destination_url',

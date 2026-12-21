@@ -19,14 +19,17 @@
 
     $recommendedSize = $placementEnum?->recommendedSize() ?? '728 x 90 px';
     $slotLabel = $placementEnum?->label() ?? 'Space Iklan';
+    $isCareerInfo = $placementEnum === \App\Enums\SponsorPlacement::CareerInfo;
     $isSidebar = in_array($placementEnum, [
         \App\Enums\SponsorPlacement::JobListing,
         \App\Enums\SponsorPlacement::JobDetail,
-        \App\Enums\SponsorPlacement::CareerInfo,
     ], true);
 
     $waDigits = preg_replace('/[^0-9]/', '', (string) \App\Models\Setting::getValue('contact_whatsapp', '6281270001234'));
-    $waAdUrl = 'https://wa.me/'.$waDigits.'?text='.rawurlencode("Halo Admin KerjaJambi, saya tertarik memasang iklan di space {$slotLabel} ({$recommendedSize}).");
+    $waMessage = $isCareerInfo
+        ? "Halo Admin KerjaJambi, saya tertarik menjadi partner di halaman {$slotLabel}."
+        : "Halo Admin KerjaJambi, saya tertarik memasang iklan di space {$slotLabel} ({$recommendedSize}).";
+    $waAdUrl = 'https://wa.me/'.$waDigits.'?text='.rawurlencode($waMessage);
 @endphp
 
 @if ($slotEnabled)
@@ -34,7 +37,33 @@
         @php
             $bannerImage = $sponsor->banner ?: $sponsor->logo;
         @endphp
-        @if ($bannerImage)
+        @if ($isCareerInfo)
+            <aside class="overflow-hidden rounded-[10px] border border-border bg-surface p-5" aria-label="Informasi Partner">
+                @if ($bannerImage)
+                    <a href="{{ route('sponsors.click', $sponsor) }}" target="_blank" rel="noopener noreferrer sponsored" class="mb-4 block overflow-hidden rounded-[8px] border border-border bg-white">
+                        <img
+                            src="{{ asset('storage/'.$bannerImage) }}"
+                            alt="{{ $sponsor->name }}"
+                            class="block h-auto max-h-52 w-full object-contain"
+                            loading="lazy"
+                        >
+                    </a>
+                @endif
+                <span class="inline-block rounded border border-border bg-white px-2 py-0.5 text-[11px] font-medium text-[#475569]">Partner</span>
+                <h2 class="mt-2 text-base font-semibold text-ink">{{ $sponsor->name }}</h2>
+                @if (filled($sponsor->description))
+                    <p class="mt-1 text-sm leading-relaxed text-[#475569]">{{ $sponsor->description }}</p>
+                @endif
+                <a
+                    href="{{ route('sponsors.click', $sponsor) }}"
+                    target="_blank"
+                    rel="noopener noreferrer sponsored"
+                    class="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-[8px] border border-border bg-white px-4 text-sm font-medium text-ink transition-colors duration-150 hover:bg-[#F1F5F9]"
+                >
+                    Kunjungi Partner
+                </a>
+            </aside>
+        @elseif ($bannerImage)
             <aside aria-label="Informasi Sponsor">
                 <a
                     href="{{ route('sponsors.click', $sponsor) }}"
@@ -76,7 +105,7 @@
     @else
         <aside
             class="overflow-hidden rounded-[10px] border-2 border-dashed border-[#CBD5E1] bg-surface"
-            aria-label="Space Iklan Tersedia"
+            aria-label="{{ $isCareerInfo ? 'Slot Partner Tersedia' : 'Space Iklan Tersedia' }}"
         >
             @if ($isSidebar)
                 <a
@@ -110,14 +139,14 @@
                                 <span class="rounded border border-border bg-white px-2 py-0.5 text-[11px] font-semibold text-ink">
                                     {{ $recommendedSize }}
                                 </span>
-                                <span class="text-xs font-medium text-[#475569]">Space Iklan Tersedia</span>
+                                <span class="text-xs font-medium text-[#475569]">{{ $isCareerInfo ? 'Slot Partner Tersedia' : 'Space Iklan Tersedia' }}</span>
                             </div>
                             <p class="mt-1 text-sm font-semibold text-ink">{{ $slotLabel }}</p>
                         </div>
                     </div>
 
                     <span class="inline-flex min-h-[38px] w-full shrink-0 items-center justify-center rounded-[8px] bg-primary px-4 text-xs font-semibold text-white sm:w-auto">
-                        Pasang Iklan
+                        {{ $isCareerInfo ? 'Jadi Partner' : 'Pasang Iklan' }}
                     </span>
                 </a>
             @endif

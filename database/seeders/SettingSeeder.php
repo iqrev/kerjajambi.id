@@ -22,7 +22,6 @@ class SettingSeeder extends Seeder
             ['key' => 'ecosystem_websitejambi_url', 'value' => config('kerjajambi.ecosystem.websitejambi_url'), 'group' => 'ecosystem', 'type' => 'string'],
             ['key' => 'ecosystem_websitejambi_whatsapp', 'value' => '', 'group' => 'ecosystem', 'type' => 'string'],
             ['key' => 'ecosystem_promo_enabled', 'value' => '1', 'group' => 'ecosystem', 'type' => 'boolean'],
-            ['key' => 'ecosystem_amerta_url', 'value' => config('kerjajambi.ecosystem.amerta_url'), 'group' => 'ecosystem', 'type' => 'string'],
             ['key' => 'ecosystem_manokos_url', 'value' => config('kerjajambi.ecosystem.manokos_url'), 'group' => 'ecosystem', 'type' => 'string'],
         ];
 

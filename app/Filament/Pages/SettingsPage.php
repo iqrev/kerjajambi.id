@@ -66,7 +66,6 @@ class SettingsPage extends Page
             'ecosystem_websitejambi_url' => (string) Setting::getValue('ecosystem_websitejambi_url', config('kerjajambi.ecosystem.websitejambi_url')),
             'ecosystem_websitejambi_whatsapp' => (string) Setting::getValue('ecosystem_websitejambi_whatsapp', ''),
             'ecosystem_promo_enabled' => filter_var(Setting::getValue('ecosystem_promo_enabled', true), FILTER_VALIDATE_BOOLEAN),
-            'ecosystem_amerta_url' => (string) Setting::getValue('ecosystem_amerta_url', config('kerjajambi.ecosystem.amerta_url')),
             'ecosystem_manokos_url' => (string) Setting::getValue('ecosystem_manokos_url', config('kerjajambi.ecosystem.manokos_url')),
             'cv_price' => (int) Setting::getValue('cv_price', config('kerjajambi.cv.price', 15000)),
             'cv_download_expiry' => (int) Setting::getValue('cv_download_expiry', config('kerjajambi.cv.download_expiry_hours', 24)),
@@ -148,10 +147,6 @@ class SettingsPage extends Page
                         Toggle::make('ecosystem_promo_enabled')
                             ->label('Aktifkan Promosi WebsiteJambi Internal')
                             ->helperText('Menampilkan blok penawaran pembuatan website pada alur employer, invoice PDF, dan halaman Tentang Kami.'),
-                        TextInput::make('ecosystem_amerta_url')
-                            ->label('URL Amerta')
-                            ->url()
-                            ->maxLength(255),
                         TextInput::make('ecosystem_manokos_url')
                             ->label('URL ManoKos')
                             ->url()
@@ -210,7 +205,6 @@ class SettingsPage extends Page
             'ecosystem_websitejambi_url' => ['ecosystem', 'string'],
             'ecosystem_websitejambi_whatsapp' => ['ecosystem', 'string'],
             'ecosystem_promo_enabled' => ['ecosystem', 'boolean'],
-            'ecosystem_amerta_url' => ['ecosystem', 'string'],
             'ecosystem_manokos_url' => ['ecosystem', 'string'],
             'cv_price' => ['pricing', 'integer'],
             'cv_download_expiry' => ['pricing', 'integer'],
