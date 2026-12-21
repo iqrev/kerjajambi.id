@@ -18,6 +18,7 @@ use App\Services\Job\PromoExportService;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
+use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -31,8 +32,11 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Tabs;
+use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
@@ -43,6 +47,7 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Str;
 use UnitEnum;
@@ -79,6 +84,11 @@ class JobResource extends Resource
     {
         return $schema
             ->components([
+                Tabs::make('Detail Lowongan')
+                    ->columnSpanFull()
+                    ->tabs([
+                        Tab::make('Posisi & Lokasi')
+                            ->schema([
                 Section::make('Informasi Utama')
                     ->columns(2)
                     ->schema([
@@ -143,11 +153,6 @@ class JobResource extends Resource
                                     $set('slug', Str::slug($state).'-'.Str::lower(Str::random(4)));
                                 }
                             }),
-                        TextInput::make('slug')
-                            ->label('Slug URL')
-                            ->required()
-                            ->unique(ignoreRecord: true)
-                            ->maxLength(255),
                         Select::make('city_filter')
                             ->label('Kabupaten / Kota Penempatan')
                             ->options(fn (): array => District::cityOptions())
@@ -195,7 +200,10 @@ class JobResource extends Resource
                             ->url()
                             ->maxLength(255),
                     ]),
+                            ]),
 
+                        Tab::make('Kualifikasi')
+                            ->schema([
                 Section::make('Detail & Kualifikasi')
                     ->columns(2)
                     ->schema([
@@ -228,7 +236,10 @@ class JobResource extends Resource
                             ->label('Kualifikasi')
                             ->rows(3),
                     ]),
+                            ]),
 
+                        Tab::make('Gaji & Lamaran')
+                            ->schema([
                 Section::make('Gaji & Kanal Lamaran')
                     ->columns(2)
                     ->schema([
@@ -253,18 +264,21 @@ class JobResource extends Resource
                         TextInput::make('apply_contact')
                             ->label('Kontak Lamaran (WA/Email)')
                             ->maxLength(255)
-                            ->visible(fn (Get $get): bool => $get('apply_method') !== ApplyMethod::ExternalUrl->value && $get('apply_method') !== ApplyMethod::ExternalUrl),
+                            ->visible(fn (Get $get): bool => $get('apply_method') !== ApplyMethod::ExternalUrl->value),
                         TextInput::make('apply_url')
                             ->label('URL Lamaran')
                             ->url()
                             ->maxLength(255)
-                            ->visible(fn (Get $get): bool => $get('apply_method') === ApplyMethod::ExternalUrl->value || $get('apply_method') === ApplyMethod::ExternalUrl),
+                            ->visible(fn (Get $get): bool => $get('apply_method') === ApplyMethod::ExternalUrl->value),
                         Textarea::make('apply_instructions')
                             ->label('Instruksi Lamaran')
                             ->rows(2)
                             ->columnSpanFull(),
                     ]),
+                            ]),
 
+                        Tab::make('Publikasi')
+                            ->schema([
                 Section::make('Status, Sumber & Penayangan')
                     ->columns(2)
                     ->schema([
@@ -293,6 +307,8 @@ class JobResource extends Resource
                             ->label('Unggulan (Featured)'),
                         Toggle::make('is_urgent')
                             ->label('Segera (Urgent)'),
+                    ]),
+                            ]),
                     ]),
             ]);
     }
@@ -451,6 +467,41 @@ class JobResource extends Resource
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
+                    BulkAction::make('approve_selected')
+                        ->label('Setujui dan tayangkan')
+                        ->icon(Heroicon::OutlinedCheckCircle)
+                        ->color('success')
+                        ->requiresConfirmation()
+                        ->modalHeading('Setujui lowongan terpilih?')
+                        ->modalDescription('Hanya lowongan yang masih menunggu review yang akan ditayangkan.')
+                        ->action(function (EloquentCollection $records, JobPublishingService $service): void {
+                            $result = $service->approvePendingMany($records, auth()->user());
+                            Notification::make()
+                                ->success()
+                                ->title("{$result['processed']} lowongan disetujui, {$result['skipped']} dilewati.")
+                                ->send();
+                        })
+                        ->deselectRecordsAfterCompletion(),
+                    BulkAction::make('reject_selected')
+                        ->label('Tolak lowongan terpilih')
+                        ->icon(Heroicon::OutlinedXCircle)
+                        ->color('danger')
+                        ->schema([
+                            Textarea::make('rejection_reason')
+                                ->label('Alasan Penolakan')
+                                ->required()
+                                ->minLength(5)
+                                ->maxLength(1000)
+                                ->rows(3),
+                        ])
+                        ->action(function (EloquentCollection $records, array $data, JobPublishingService $service): void {
+                            $result = $service->rejectPendingMany($records, (string) $data['rejection_reason'], auth()->user());
+                            Notification::make()
+                                ->success()
+                                ->title("{$result['processed']} lowongan ditolak, {$result['skipped']} dilewati.")
+                                ->send();
+                        })
+                        ->deselectRecordsAfterCompletion(),
                     DeleteBulkAction::make(),
                     ForceDeleteBulkAction::make(),
                     RestoreBulkAction::make(),

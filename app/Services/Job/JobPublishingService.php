@@ -95,6 +95,51 @@ class JobPublishingService
         });
     }
 
+    /** @return array{processed: int, skipped: int} */
+    public function approvePendingMany(iterable $jobs, ?User $actor = null): array
+    {
+        return $this->processPendingMany($jobs, fn (Job $job) => $this->approveAndPublish($job, $actor));
+    }
+
+    /** @return array{processed: int, skipped: int} */
+    public function rejectPendingMany(iterable $jobs, string $reason, ?User $actor = null): array
+    {
+        $reason = trim($reason);
+        if (mb_strlen($reason) < 5) {
+            throw new InvalidArgumentException('Alasan penolakan minimal 5 karakter.');
+        }
+
+        return $this->processPendingMany($jobs, fn (Job $job) => $this->reject($job, $reason, $actor));
+    }
+
+    /** @return array{processed: int, skipped: int} */
+    private function processPendingMany(iterable $jobs, callable $process): array
+    {
+        $ids = collect($jobs)
+            ->map(fn (Job $job): int => (int) $job->getKey())
+            ->unique()
+            ->sort()
+            ->values();
+
+        return DB::transaction(function () use ($ids, $process): array {
+            $processed = 0;
+            $skipped = 0;
+
+            foreach ($ids as $id) {
+                $job = Job::query()->lockForUpdate()->find($id);
+                if (! $job || $job->status !== JobStatus::PendingReview) {
+                    $skipped++;
+                    continue;
+                }
+
+                $process($job);
+                $processed++;
+            }
+
+            return compact('processed', 'skipped');
+        });
+    }
+
     public function toggleVerified(Job $job, ?User $actor = null): Job
     {
         return DB::transaction(function () use ($job, $actor): Job {

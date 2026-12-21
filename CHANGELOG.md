@@ -2,6 +2,15 @@
 
 Semua perubahan penting pada proyek KerjaJambi dicatat di file ini.
 
+## [1.2.0] - 2026-12-21
+
+### Ditambahkan
+- Aksi massal untuk menyetujui dan menayangkan, atau menolak, lowongan yang masih menunggu review.
+
+### Diubah
+- Form lowongan admin dibagi menjadi tab Posisi & Lokasi, Kualifikasi, Gaji & Lamaran, dan Publikasi.
+- Slug URL dibuat otomatis sehingga admin tidak perlu mengisinya manual.
+
 ## [1.1.9] - 2026-12-21
 
 ### Diperbaiki
