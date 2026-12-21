@@ -1,0 +1,18 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Keep the application root private when public_html contains the project.
+    RewriteRule ^\.env(?:\..*)?$ - [F,L,NC]
+    RewriteRule ^\.git(?:/|$) - [F,L,NC]
+    RewriteRule ^storage(?:/(.*))?$ public/storage/$1 [L]
+    RewriteRule ^(?:app|bootstrap|config|database|resources|routes|storage|tests|vendor)(?:/|$) - [F,L,NC]
+    RewriteRule ^(?:artisan|composer\.(?:json|lock)|package(?:-lock)?\.json|phpunit\.xml|vite\.config\.js|README\.md|AGENTS\.md|CHANGELOG\.md|DESIGN\.md|IMPLEMENTATION_PLAN\.md|PRD\.md|TASKS\.md|\.gitignore|\.gitattributes|\.editorconfig)$ - [F,L,NC]
+
+    # Keep the public directory address internal and prevent rewrite loops.
+    RewriteCond %{THE_REQUEST} \s/+public(?:/|\?|\s) [NC]
+    RewriteRule ^public(?:/|$) - [F,L]
+    RewriteCond %{REQUEST_URI} !^/public(?:/|$) [NC]
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

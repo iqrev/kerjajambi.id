@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek KerjaJambi dicatat di file ini.
 
+## [1.1.2] - 2026-12-20
+
+### Ditambahkan
+- File `.htaccess` pada document root untuk mengarahkan request ke Laravel `public/` dan menolak akses langsung ke `.env`, `.git`, direktori source, serta file konfigurasi.
+
 ## [1.1.1] - 2026-12-20
 
 ### Diubah
