@@ -59,7 +59,7 @@ class ProductionContentSeeder extends Seeder
                     throw new RuntimeException("Kecamatan '{$districtSlug}' tidak ditemukan untuk lowongan '{$item['slug']}'.");
                 }
 
-                Job::query()->updateOrCreate(
+                $job = Job::withTrashed()->updateOrCreate(
                     ['slug' => $item['slug']],
                     [
                         ...$item,
@@ -68,6 +68,10 @@ class ProductionContentSeeder extends Seeder
                         'district_id' => $districtIds[$districtSlug],
                     ]
                 );
+
+                if ($job->trashed()) {
+                    $job->restore();
+                }
             }
 
             $retiredJobSlugs = $data['retired_job_slugs'] ?? [];

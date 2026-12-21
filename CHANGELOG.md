@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek KerjaJambi dicatat di file ini.
 
+## [1.2.8] - 2026-12-21
+
+### Diperbaiki
+- Production seeder mencari lowongan termasuk data soft delete agar update slug yang sama tidak mencoba insert duplikat dan memulihkan lowongan tersebut.
+
 ## [1.2.7] - 2026-12-21
 
 ### Diubah
