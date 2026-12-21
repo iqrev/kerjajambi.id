@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             AdminUserSeeder::class,
             ArticleSeeder::class,
             DemoDataSeeder::class,
+            ProductionContentSeeder::class,
         ]);
     }
 }

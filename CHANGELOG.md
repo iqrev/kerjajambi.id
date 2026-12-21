@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek KerjaJambi dicatat di file ini.
 
+## [1.1.7] - 2026-12-20
+
+### Ditambahkan
+- Seeder production untuk 69 lowongan aktif, 54 perusahaan, dan lima sponsor beserta file logo perusahaan dan banner sponsor dari aset lokal.
+
 ## [1.1.6] - 2026-12-20
 
 ### Diubah

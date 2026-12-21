@@ -1,2 +1,12 @@
 *
 !.gitignore
+!companies/
+companies/*
+!companies/logos/
+companies/logos/*
+!companies/logos/*.png
+!companies/logos/*.webp
+!sponsors/
+sponsors/*
+!sponsors/*.jpg
+!.gitignore
