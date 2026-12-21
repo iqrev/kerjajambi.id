@@ -130,4 +130,12 @@ class SponsorSlotTest extends TestCase
             ->assertSee('Sponsor Rail Kiri')
             ->assertSee('Sponsor Rail Kanan');
     }
+
+    public function test_homepage_bottom_sponsor_space_is_wide_and_tall(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('1600 x 200 px')
+            ->assertSee('max-w-[1600px]');
+    }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\SponsorPlacement;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 
@@ -64,11 +65,16 @@ class Setting extends Model
         return (bool) static::getValue('cv_enabled', config('kerjajambi.cv.enabled', false));
     }
 
-    public static function isAdSlotEnabled(\App\Enums\SponsorPlacement|string $placement): bool
+    public static function isMaintenanceEnabled(): bool
     {
-        $enum = $placement instanceof \App\Enums\SponsorPlacement
+        return filter_var(static::getValue('maintenance_mode', false), FILTER_VALIDATE_BOOLEAN);
+    }
+
+    public static function isAdSlotEnabled(SponsorPlacement|string $placement): bool
+    {
+        $enum = $placement instanceof SponsorPlacement
             ? $placement
-            : \App\Enums\SponsorPlacement::tryFrom($placement);
+            : SponsorPlacement::tryFrom($placement);
 
         if ($enum === null) {
             return false;

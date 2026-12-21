@@ -20,6 +20,7 @@
     $recommendedSize = $placementEnum?->recommendedSize() ?? '728 x 90 px';
     $slotLabel = $placementEnum?->label() ?? 'Space Iklan';
     $isCareerInfo = $placementEnum === \App\Enums\SponsorPlacement::CareerInfo;
+    $isWideHomepage = $placementEnum === \App\Enums\SponsorPlacement::Homepage;
     $isRail = in_array($placementEnum, [
         \App\Enums\SponsorPlacement::LeftRail,
         \App\Enums\SponsorPlacement::RightRail,
@@ -178,7 +179,7 @@
                     href="{{ $waAdUrl }}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="flex min-h-[96px] w-full flex-col items-center justify-between gap-3 px-5 py-4 transition-colors duration-150 hover:bg-white/70 sm:flex-row"
+                    class="flex {{ $isWideHomepage ? 'min-h-[200px]' : 'min-h-[96px]' }} w-full flex-col items-center justify-between gap-3 px-5 py-4 transition-colors duration-150 hover:bg-white/70 sm:flex-row"
                 >
                     <div class="flex items-center gap-3.5 text-left">
                         <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] border border-border bg-white text-muted">

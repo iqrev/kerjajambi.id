@@ -2,7 +2,7 @@
 
 return [
     'app' => [
-        'version' => env('APP_VERSION', '1.2.3'),
+        'version' => env('APP_VERSION', '1.2.5'),
     ],
 
     'ai' => [

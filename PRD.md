@@ -1067,7 +1067,11 @@ Data sponsor:
 
 Placement Career information digunakan untuk kartu Partner pada halaman Panduan Melamar. Tampilkan maksimal satu data aktif. Jika tidak ada data sponsor atau partner aktif pada placement tersebut, tampilkan CTA kerja sama.
 
+Banner bawah Beranda menggunakan ruang hingga 1600 x 200 px.
+
 Placement rail kiri dan kanan masing-masing menampilkan maksimal satu sponsor aktif ukuran 160 x 600 px. Kedua rail tetap terlihat saat pengguna menggulir halaman Beranda dan tidak tampil pada layar di bawah 1600 px.
+
+Admin mengelola rail kiri dan kanan melalui panel terpisah pada dashboard. Setiap panel dapat memiliki sponsor, banner, URL tujuan, jadwal, dan status penayangan sendiri.
 
 ### Ecosystem Integration
 
@@ -1098,6 +1102,8 @@ Target: Pencari kerja atau mahasiswa yang mencari hunian di area Mendalo.
 ## FR-12 — Admin Dashboard
 
 Gunakan Filament Admin.
+
+Admin dapat mengaktifkan atau mematikan mode maintenance. Saat aktif, halaman publik mengembalikan HTTP 503 dan panel admin tetap bisa digunakan. Webhook pembayaran tetap menerima callback.
 
 ### Dashboard Widgets
 

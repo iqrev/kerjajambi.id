@@ -329,8 +329,9 @@
         </div>
     </section>
 
-    <div class="mx-auto max-w-[1200px] px-4 pt-2 sm:px-6">
-        <x-sponsor-slot placement="homepage" />
     </div>
+
+    <div class="mx-auto max-w-[1600px] px-4 pt-2 sm:px-6">
+        <x-sponsor-slot placement="homepage" />
     </div>
 </x-layouts.app>

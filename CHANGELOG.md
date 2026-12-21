@@ -2,6 +2,19 @@
 
 Semua perubahan penting pada proyek KerjaJambi dicatat di file ini.
 
+## [1.2.5] - 2026-12-21
+
+### Ditambahkan
+- Toggle mode maintenance khusus admin. Mode ini menampilkan halaman pemeliharaan untuk pengunjung dan membiarkan panel admin serta webhook pembayaran tetap berjalan.
+
+### Diubah
+- Area iklan bagian bawah Beranda diperluas hingga maksimal 1600 x 200 px.
+
+## [1.2.4] - 2026-12-21
+
+### Ditambahkan
+- Halaman admin Rail Iklan Beranda dengan panel kiri dan kanan terpisah untuk mengubah sponsor, banner, URL, jadwal, dan status tayang.
+
 ## [1.2.3] - 2026-12-21
 
 ### Ditambahkan

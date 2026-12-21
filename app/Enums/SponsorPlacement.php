@@ -17,7 +17,7 @@ enum SponsorPlacement: string
     public function label(): string
     {
         return match ($this) {
-            self::Homepage => 'Beranda',
+            self::Homepage => 'Beranda Bawah',
             self::JobListingTop => 'Daftar Loker (Banner Atas)',
             self::JobListingInFeed => 'Tengah Daftar Loker (In-Feed)',
             self::JobListing => 'Sidebar Daftar Loker',
@@ -32,7 +32,8 @@ enum SponsorPlacement: string
     public function recommendedSize(): string
     {
         return match ($this) {
-            self::Homepage, self::JobListingTop, self::ArticleDetail => '728 x 90 px',
+            self::Homepage => '1600 x 200 px',
+            self::JobListingTop, self::ArticleDetail => '728 x 90 px',
             self::JobListingInFeed => '728 x 120 px',
             self::JobListing, self::JobDetail => '300 x 250 px',
             self::CareerInfo => '728 x 120 px',

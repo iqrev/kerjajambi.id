@@ -52,6 +52,7 @@ class SettingsPage extends Page
         $this->form->fill([
             'ai_enabled' => Setting::isAiEnabled(),
             'cv_enabled' => Setting::isCvEnabled(),
+            'maintenance_mode' => Setting::isMaintenanceEnabled(),
             'ad_slot_homepage_enabled' => Setting::isAdSlotEnabled('homepage'),
             'ad_slot_job_listing_top_enabled' => Setting::isAdSlotEnabled('job_listing_top'),
             'ad_slot_job_listing_in_feed_enabled' => Setting::isAdSlotEnabled('job_listing_in_feed'),
@@ -88,12 +89,18 @@ class SettingsPage extends Page
                             ->label('Aktifkan Fitur Cek CV ATS (/cek-cv)')
                             ->helperText('Mengaktifkan halaman penyesuaian CV ATS untuk pelamar.'),
                     ]),
+                Section::make('Mode Maintenance')
+                    ->description('Pengunjung melihat halaman pemeliharaan saat mode ini aktif. Panel admin tetap dapat digunakan.')
+                    ->schema([
+                        Toggle::make('maintenance_mode')
+                            ->label('Aktifkan Mode Maintenance'),
+                    ]),
                 Section::make('Kontrol Space Iklan (On / Off per Posisi)')
                     ->description('Matikan toggle jika tidak ingin menampilkan iklan maupun thumbnail placeholder di posisi tersebut.')
                     ->columns(2)
                     ->schema([
                         Toggle::make('ad_slot_homepage_enabled')
-                            ->label('Beranda (728 x 90 px)'),
+                            ->label('Beranda Bawah (1600 x 200 px)'),
                         Toggle::make('ad_slot_job_listing_top_enabled')
                             ->label('Daftar Loker Atas (728 x 90 px)'),
                         Toggle::make('ad_slot_job_listing_in_feed_enabled')
@@ -197,6 +204,7 @@ class SettingsPage extends Page
         $schemaMap = [
             'ai_enabled' => ['features', 'boolean'],
             'cv_enabled' => ['features', 'boolean'],
+            'maintenance_mode' => ['system', 'boolean'],
             'ad_slot_homepage_enabled' => ['ads', 'boolean'],
             'ad_slot_job_listing_top_enabled' => ['ads', 'boolean'],
             'ad_slot_job_listing_in_feed_enabled' => ['ads', 'boolean'],
