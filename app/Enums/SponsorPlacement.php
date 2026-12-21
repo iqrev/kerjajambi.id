@@ -11,6 +11,8 @@ enum SponsorPlacement: string
     case JobDetail = 'job_detail';
     case ArticleDetail = 'article_detail';
     case CareerInfo = 'career_info';
+    case LeftRail = 'left_rail';
+    case RightRail = 'right_rail';
 
     public function label(): string
     {
@@ -22,6 +24,8 @@ enum SponsorPlacement: string
             self::JobDetail => 'Sidebar Detail Loker',
             self::ArticleDetail => 'Halaman Blog & Artikel',
             self::CareerInfo => 'Panduan Melamar',
+            self::LeftRail => 'Rail Iklan Kiri',
+            self::RightRail => 'Rail Iklan Kanan',
         };
     }
 
@@ -32,6 +36,7 @@ enum SponsorPlacement: string
             self::JobListingInFeed => '728 x 120 px',
             self::JobListing, self::JobDetail => '300 x 250 px',
             self::CareerInfo => '728 x 120 px',
+            self::LeftRail, self::RightRail => '160 x 600 px',
         };
     }
 

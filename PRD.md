@@ -1051,6 +1051,7 @@ Slot sponsor:
 - Job listing.
 - Job detail.
 - Career information.
+- Homepage left and right rails, sticky on desktop screens 1600 px and wider.
 
 Data sponsor:
 
@@ -1065,6 +1066,8 @@ Data sponsor:
 - Status.
 
 Placement Career information digunakan untuk kartu Partner pada halaman Panduan Melamar. Tampilkan maksimal satu data aktif. Jika tidak ada data sponsor atau partner aktif pada placement tersebut, tampilkan CTA kerja sama.
+
+Placement rail kiri dan kanan masing-masing menampilkan maksimal satu sponsor aktif ukuran 160 x 600 px. Kedua rail tetap terlihat saat pengguna menggulir halaman Beranda dan tidak tampil pada layar di bawah 1600 px.
 
 ### Ecosystem Integration
 

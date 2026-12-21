@@ -2,6 +2,15 @@
 
 Semua perubahan penting pada proyek KerjaJambi dicatat di file ini.
 
+## [1.2.3] - 2026-12-21
+
+### Ditambahkan
+- Rail iklan sponsor kiri dan kanan pada Beranda, sticky saat digulir pada layar lebar mulai 1600 px.
+- Pengaturan aktif dan nonaktif terpisah untuk masing-masing rail.
+
+### Diubah
+- Penempatan sponsor rail memakai ukuran rekomendasi 160 x 600 px.
+
 ## [1.2.2] - 2026-12-21
 
 ### Ditambahkan

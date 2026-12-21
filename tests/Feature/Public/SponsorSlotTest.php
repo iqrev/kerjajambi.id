@@ -88,4 +88,46 @@ class SponsorSlotTest extends TestCase
             ->assertSee('Kursus Komputer Jambi')
             ->assertDontSee('Tengah Daftar Loker (In-Feed)');
     }
+
+    public function test_homepage_renders_sticky_side_rails_and_respects_slot_settings(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('min-[1600px]:block')
+            ->assertSee('Rail Iklan Kiri')
+            ->assertSee('Rail Iklan Kanan')
+            ->assertSee('160 x 600 px');
+
+        Setting::setValue('ad_slot_left_rail_enabled', false, 'ads', 'boolean');
+
+        $this->get('/')
+            ->assertOk()
+            ->assertDontSee('Slot Sponsor Rail Iklan Kiri Tersedia')
+            ->assertSee('Slot Sponsor Rail Iklan Kanan Tersedia');
+    }
+
+    public function test_homepage_side_rails_show_their_active_sponsors(): void
+    {
+        Sponsor::query()->create([
+            'name' => 'Sponsor Rail Kiri',
+            'placement' => SponsorPlacement::LeftRail,
+            'destination_url' => 'https://example.com/kiri',
+            'start_at' => now()->subDay(),
+            'end_at' => now()->addDays(30),
+            'status' => SponsorStatus::Active,
+        ]);
+        Sponsor::query()->create([
+            'name' => 'Sponsor Rail Kanan',
+            'placement' => SponsorPlacement::RightRail,
+            'destination_url' => 'https://example.com/kanan',
+            'start_at' => now()->subDay(),
+            'end_at' => now()->addDays(30),
+            'status' => SponsorStatus::Active,
+        ]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Sponsor Rail Kiri')
+            ->assertSee('Sponsor Rail Kanan');
+    }
 }

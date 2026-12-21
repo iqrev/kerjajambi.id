@@ -5,6 +5,9 @@
         @endforeach
     @endpush
 
+    <div class="relative">
+        <x-sticky-sponsor-rails />
+
     <section class="border-b border-border bg-surface py-10 md:py-14">
         <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
             <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
@@ -328,5 +331,6 @@
 
     <div class="mx-auto max-w-[1200px] px-4 pt-2 sm:px-6">
         <x-sponsor-slot placement="homepage" />
+    </div>
     </div>
 </x-layouts.app>

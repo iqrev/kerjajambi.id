@@ -137,6 +137,7 @@ Field yang boleh tampil di kartu daftar:
 - Latar `#F8FAFC`, border `1px solid #E2E8F0`, radius `10px`.
 - Wajib menampilkan label teks kecil `Sponsor` atau `Partner` di sudut atas kartu.
 - Maksimal 1 slot promo aktif per area konten, tanpa popup otomatis, dan tidak boleh mengalahkan ukuran tombol CTA utama.
+- Rail sponsor kiri dan kanan di Beranda hanya tampil pada layar minimal 1600 px, memakai sticky di bawah header, dan tidak menutupi konten utama.
 
 ## 6. Struktur Halaman Utama (PRD Section 8)
 

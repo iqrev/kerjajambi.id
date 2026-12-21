@@ -123,7 +123,7 @@ kerjajambi/
 
 | Method | URI | Handler | Akses / Rate Limit | Catatan SEO & Privasi |
 |---|---|---|---|---|
-| `GET` | `/` | `HomeController@index` | Publik | Indexable, meta canonical |
+| `GET` | `/` | `HomeController@index` | Publik | Indexable, meta canonical, sticky sponsor rails pada layar 1600 px atau lebih |
 | `GET` | `/loker` | `JobListingController@index` | Publik | 7 filter query string, pagination 15 |
 | `GET` | `/loker/kategori/{slug}` | `JobListingController@category` | Publik | Konten SEO lokal per kategori |
 | `GET` | `/loker/{slug}` | `JobDetailController@show` | Publik | HTTP 200 untuk `published` dan `expired` |
@@ -192,7 +192,7 @@ kerjajambi/
 | `payments` | Seluruh kolom PRD + `idempotency_key`, `payment_method`, `expires_at`, `callback_payload` (json) | Unique `idempotency_key`, index `(order_type, order_id)`, index `gateway_reference` |
 | `cv_generations` | Seluruh kolom PRD + `tracking_code`, `input_mode`, `manual_input_payload` (`encrypted:array`), `ai_provider`, `error_message`, `processed_at` | Unique `tracking_code`, FK `job_id` nullable |
 | `job_reports` | Seluruh kolom PRD + `reporter_ip_hash` | FK `job_id`, index `reporter_ip_hash` & `status` |
-| `sponsors` | `id`, `name`, `description`, `logo`, `banner`, `destination_url`, `placement`, `start_at`, `end_at`, `price`, `status` | Index `(placement, status, start_at, end_at)` |
+| `sponsors` | `id`, `name`, `description`, `logo`, `banner`, `destination_url`, `placement`, `start_at`, `end_at`, `price`, `status` | Index `(placement, status, start_at, end_at)`; satu sponsor aktif ditampilkan untuk setiap rail |
 | `ai_ingestions` | Seluruh kolom PRD + `duplicate_job_id`, `scam_risk_level`, `created_job_id`, `source_hash` | FK `duplicate_job_id`, `created_job_id`, `reviewed_by` |
 | `audit_logs` | `id`, `user_id`, `action`, `model_type`, `model_id`, `old_values` (json), `new_values` (json), `ip_address` | Index `(model_type, model_id)` & `user_id` |
 

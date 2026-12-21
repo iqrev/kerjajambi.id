@@ -428,8 +428,8 @@ Seluruh fitur AI dan proteksi privasi CV lulus test penuh.
 ### Langkah Implementasi
 
 1. `SponsorResource` di Filament khusus Admin.
-2. Komponen `<x-sponsor-slot placement="..." />`: maks 1 sponsor aktif per placement sesuai rentang tanggal, label `Sponsor`, tanpa popup.
-3. Halaman `/panduan-melamar` memakai `<x-sponsor-slot placement="career_info" />` sebagai kartu Partner dinamis yang dikelola melalui tabel Sponsor & Partner, dengan maksimal satu partner aktif dan CTA kerja sama saat slot kosong.
+2. Komponen `<x-sponsor-slot placement="..." />`: maksimal satu sponsor aktif per placement sesuai rentang tanggal, label `Sponsor`, tanpa popup.
+3. Halaman Beranda memakai placement `left_rail` dan `right_rail` untuk rail sticky pada layar 1600 px atau lebih. Halaman `/panduan-melamar` memakai placement `career_info` sebagai kartu Partner dinamis dari tabel Sponsor & Partner.
 
 ### Verifikasi Selesai
 - Feature test rentang tanggal sponsor, batas 1 promo kontekstual per area, dan targeting Manokos khusus Mendalo.

@@ -58,6 +58,8 @@ class SettingsPage extends Page
             'ad_slot_job_listing_enabled' => Setting::isAdSlotEnabled('job_listing'),
             'ad_slot_job_detail_enabled' => Setting::isAdSlotEnabled('job_detail'),
             'ad_slot_article_detail_enabled' => Setting::isAdSlotEnabled('article_detail'),
+            'ad_slot_left_rail_enabled' => Setting::isAdSlotEnabled('left_rail'),
+            'ad_slot_right_rail_enabled' => Setting::isAdSlotEnabled('right_rail'),
             'seo_site_title' => (string) Setting::getValue('seo_site_title', 'KerjaJambi | Lowongan Kerja Provinsi Jambi Terbaru & Terpercaya'),
             'seo_meta_description' => (string) Setting::getValue('seo_meta_description', ''),
             'contact_email' => (string) Setting::getValue('contact_email', 'halo@kerjajambi.id'),
@@ -102,6 +104,10 @@ class SettingsPage extends Page
                             ->label('Sidebar Detail Loker (300 x 250 px)'),
                         Toggle::make('ad_slot_article_detail_enabled')
                             ->label('Halaman Blog & Artikel (728 x 90 px)'),
+                        Toggle::make('ad_slot_left_rail_enabled')
+                            ->label('Rail Iklan Kiri, desktop (160 x 600 px)'),
+                        Toggle::make('ad_slot_right_rail_enabled')
+                            ->label('Rail Iklan Kanan, desktop (160 x 600 px)'),
                     ]),
                 Section::make('SEO Beranda & Direktori')
                     ->schema([
@@ -197,6 +203,8 @@ class SettingsPage extends Page
             'ad_slot_job_listing_enabled' => ['ads', 'boolean'],
             'ad_slot_job_detail_enabled' => ['ads', 'boolean'],
             'ad_slot_article_detail_enabled' => ['ads', 'boolean'],
+            'ad_slot_left_rail_enabled' => ['ads', 'boolean'],
+            'ad_slot_right_rail_enabled' => ['ads', 'boolean'],
             'seo_site_title' => ['seo', 'string'],
             'seo_meta_description' => ['seo', 'string'],
             'contact_email' => ['contact', 'string'],

@@ -20,6 +20,10 @@
     $recommendedSize = $placementEnum?->recommendedSize() ?? '728 x 90 px';
     $slotLabel = $placementEnum?->label() ?? 'Space Iklan';
     $isCareerInfo = $placementEnum === \App\Enums\SponsorPlacement::CareerInfo;
+    $isRail = in_array($placementEnum, [
+        \App\Enums\SponsorPlacement::LeftRail,
+        \App\Enums\SponsorPlacement::RightRail,
+    ], true);
     $isSidebar = in_array($placementEnum, [
         \App\Enums\SponsorPlacement::JobListing,
         \App\Enums\SponsorPlacement::JobDetail,
@@ -63,6 +67,36 @@
                     Kunjungi Partner
                 </a>
             </aside>
+        @elseif ($isRail)
+            <aside class="h-[600px] w-full overflow-hidden rounded-[10px] border border-border bg-white" aria-label="Sponsor {{ $slotLabel }}">
+                @if ($bannerImage)
+                    <a href="{{ route('sponsors.click', $sponsor) }}" target="_blank" rel="noopener noreferrer sponsored" class="group relative block h-full w-full overflow-hidden">
+                        <img
+                            src="{{ asset('storage/'.$bannerImage) }}"
+                            alt="{{ $sponsor->name }}"
+                            class="block h-full w-full object-cover"
+                            loading="lazy"
+                        >
+                        <span class="absolute right-2 top-2 rounded border border-border bg-white/90 px-1.5 py-0.5 text-[10px] font-medium text-[#475569]">Sponsor</span>
+                    </a>
+                @else
+                    <div class="flex h-full flex-col p-3">
+                        <span class="inline-block self-start rounded border border-border bg-surface px-2 py-0.5 text-[10px] font-medium text-[#475569]">Sponsor</span>
+                        <h2 class="mt-3 break-words text-sm font-semibold leading-snug text-ink">{{ $sponsor->name }}</h2>
+                        @if (filled($sponsor->description))
+                            <p class="mt-2 line-clamp-6 text-xs leading-relaxed text-[#475569]">{{ $sponsor->description }}</p>
+                        @endif
+                        <a
+                            href="{{ route('sponsors.click', $sponsor) }}"
+                            target="_blank"
+                            rel="noopener noreferrer sponsored"
+                            class="mt-auto inline-flex min-h-[38px] items-center justify-center rounded-[8px] bg-primary px-2 text-center text-xs font-semibold text-white"
+                        >
+                            Kunjungi Situs
+                        </a>
+                    </div>
+                @endif
+            </aside>
         @elseif ($bannerImage)
             <aside aria-label="Informasi Sponsor">
                 <a
@@ -105,9 +139,25 @@
     @else
         <aside
             class="overflow-hidden rounded-[10px] border-2 border-dashed border-[#CBD5E1] bg-surface"
-            aria-label="{{ $isCareerInfo ? 'Slot Partner Tersedia' : 'Space Iklan Tersedia' }}"
+            aria-label="{{ $isRail ? 'Slot Sponsor '.$slotLabel.' Tersedia' : ($isCareerInfo ? 'Slot Partner Tersedia' : 'Space Iklan Tersedia') }}"
         >
-            @if ($isSidebar)
+            @if ($isRail)
+                <a
+                    href="{{ $waAdUrl }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex h-[600px] w-full flex-col items-center justify-center gap-3 p-3 text-center transition-colors duration-150 hover:bg-white/70"
+                >
+                    <div class="flex h-10 w-10 items-center justify-center rounded-[10px] border border-border bg-white text-muted">
+                        <x-lucide-image class="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <p class="text-xs font-bold tracking-tight text-ink">{{ $recommendedSize }}</p>
+                    <p class="text-xs font-medium leading-snug text-[#475569]">Slot Sponsor Tersedia</p>
+                    <span class="inline-flex min-h-[36px] w-full items-center justify-center rounded-[8px] bg-primary px-2 text-xs font-semibold text-white">
+                        Pasang Iklan
+                    </span>
+                </a>
+            @elseif ($isSidebar)
                 <a
                     href="{{ $waAdUrl }}"
                     target="_blank"

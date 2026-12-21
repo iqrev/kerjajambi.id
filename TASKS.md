@@ -215,7 +215,7 @@ Dokumen ini menjadi kontrak kerja antara **Orchestrator (Gemini 4 Neon)** dan **
 - **Dependensi:** `T2.2`, `T3.2`, `T4.4`
 - **Paralel:** Ya (bersama `T5.2`)
 - **Target File & Ruang Lingkup:**
-  - `SponsorResource` di Filament (nama, deskripsi, logo, banner, destination URL, semua placement termasuk `career_info`, `start_at` sampai `end_at`, harga, status).
+  - `SponsorResource` di Filament (nama, deskripsi, logo, banner, destination URL, semua placement termasuk `career_info`, `left_rail`, dan `right_rail`, `start_at` sampai `end_at`, harga, status).
   - Komponen Blade `<x-sponsor-slot placement="..." />` menampilkan maksimal 1 sponsor aktif per area dengan label `Sponsor`, tanpa popup otomatis dan tanpa menutup informasi loker.
   - Kartu kontekstual berlabel `Partner`: WebsiteJambi di `/pasang-loker` & sukses pengajuan, serta partner `/panduan-melamar` dari tabel Sponsor & Partner dengan placement `career_info` dan maksimal satu partner aktif.
 - **Verifikasi Selesai:**

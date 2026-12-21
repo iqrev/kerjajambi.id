@@ -19,6 +19,8 @@ class SettingSeeder extends Seeder
             ['key' => 'contact_email', 'value' => 'halo@kerjajambi.id', 'group' => 'contact', 'type' => 'string'],
             ['key' => 'contact_whatsapp', 'value' => '6281270001234', 'group' => 'contact', 'type' => 'string'],
             ['key' => 'contact_address', 'value' => 'Kota Jambi, Provinsi Jambi', 'group' => 'contact', 'type' => 'string'],
+            ['key' => 'ad_slot_left_rail_enabled', 'value' => '1', 'group' => 'ads', 'type' => 'boolean'],
+            ['key' => 'ad_slot_right_rail_enabled', 'value' => '1', 'group' => 'ads', 'type' => 'boolean'],
             ['key' => 'ecosystem_websitejambi_url', 'value' => config('kerjajambi.ecosystem.websitejambi_url'), 'group' => 'ecosystem', 'type' => 'string'],
             ['key' => 'ecosystem_websitejambi_whatsapp', 'value' => '', 'group' => 'ecosystem', 'type' => 'string'],
             ['key' => 'ecosystem_promo_enabled', 'value' => '1', 'group' => 'ecosystem', 'type' => 'boolean'],
