@@ -76,7 +76,7 @@ class ProductionContentSeeder extends Seeder
 
             $retiredJobSlugs = $data['retired_job_slugs'] ?? [];
             if ($retiredJobSlugs !== []) {
-                Job::query()
+                Job::withTrashed()
                     ->whereIn('slug', $retiredJobSlugs)
                     ->update([
                         'status' => JobStatus::Expired->value,
@@ -85,6 +85,11 @@ class ProductionContentSeeder extends Seeder
                         'expires_at' => now(),
                         'updated_at' => now(),
                     ]);
+
+                Job::withTrashed()
+                    ->whereIn('slug', $retiredJobSlugs)
+                    ->whereNull('deleted_at')
+                    ->delete();
             }
 
             foreach ($data['sponsors'] as $item) {

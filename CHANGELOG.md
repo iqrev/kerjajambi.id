@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek KerjaJambi dicatat di file ini.
 
+## [1.2.9] - 2026-12-21
+
+### Diperbaiki
+- Lowongan seeder luar Jambi di-soft-delete agar URL detailnya tidak tetap terbuka setelah status kedaluwarsa.
+
 ## [1.2.8] - 2026-12-21
 
 ### Diperbaiki
