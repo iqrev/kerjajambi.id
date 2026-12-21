@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek KerjaJambi dicatat di file ini.
 
+## [1.1.3] - 2026-12-20
+
+### Diperbaiki
+- Menghentikan rewrite internal di document root agar request Laravel tidak berulang.
+
 ## [1.1.2] - 2026-12-20
 
 ### Ditambahkan
