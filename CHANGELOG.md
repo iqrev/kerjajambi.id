@@ -2,6 +2,12 @@
 
 Semua perubahan penting pada proyek KerjaJambi dicatat di file ini.
 
+## [1.2.7] - 2026-12-21
+
+### Diubah
+- Seeder production menyinkronkan 67 lowongan valid dari data seed dan mengedaluwarsakan dua lowongan yang lokasi penempatannya di luar Provinsi Jambi.
+- Sinkronisasi mempertahankan lowongan production yang tidak dikelola oleh daftar seed.
+
 ## [1.2.6] - 2026-12-21
 
 ### Diubah

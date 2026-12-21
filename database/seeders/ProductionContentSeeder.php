@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\JobStatus;
 use App\Models\Company;
 use App\Models\District;
 use App\Models\Job;
@@ -67,6 +68,19 @@ class ProductionContentSeeder extends Seeder
                         'district_id' => $districtIds[$districtSlug],
                     ]
                 );
+            }
+
+            $retiredJobSlugs = $data['retired_job_slugs'] ?? [];
+            if ($retiredJobSlugs !== []) {
+                Job::query()
+                    ->whereIn('slug', $retiredJobSlugs)
+                    ->update([
+                        'status' => JobStatus::Expired->value,
+                        'is_featured' => false,
+                        'featured_until' => null,
+                        'expires_at' => now(),
+                        'updated_at' => now(),
+                    ]);
             }
 
             foreach ($data['sponsors'] as $item) {
