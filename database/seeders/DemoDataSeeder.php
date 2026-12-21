@@ -702,20 +702,18 @@ class DemoDataSeeder extends Seeder
             );
         }
 
-        if (! app()->isProduction()) {
-            Sponsor::query()->updateOrCreate(
-                [
-                    'name' => 'WebsiteJambi | Jasa Pembuatan Website Perusahaan & Usaha',
-                    'placement' => SponsorPlacement::Homepage,
-                ],
-                [
-                    'destination_url' => config('kerjajambi.ecosystem.websitejambi_url', 'https://websitejambi.com'),
-                    'start_at' => now()->subDay(),
-                    'end_at' => now()->addDays(60),
-                    'price' => 500000,
-                    'status' => SponsorStatus::Active,
-                ]
-            );
-        }
+        Sponsor::query()->updateOrCreate(
+            [
+                'name' => 'WebsiteJambi | Jasa Pembuatan Website Perusahaan & Usaha',
+                'placement' => SponsorPlacement::Homepage,
+            ],
+            [
+                'destination_url' => config('kerjajambi.ecosystem.websitejambi_url', 'https://websitejambi.com'),
+                'start_at' => now()->subDay(),
+                'end_at' => now()->addDays(60),
+                'price' => 500000,
+                'status' => SponsorStatus::Active,
+            ]
+        );
     }
 }

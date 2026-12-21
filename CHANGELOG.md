@@ -2,6 +2,12 @@
 
 Semua perubahan penting pada proyek KerjaJambi dicatat di file ini.
 
+## [1.1.6] - 2026-12-20
+
+### Diubah
+- Seeder membuat sponsor homepage saat dijalankan di production.
+- Seeder admin production memakai kredensial dari environment server, bukan password contoh yang tertanam di kode.
+
 ## [1.1.5] - 2026-12-20
 
 ### Diubah

@@ -12,6 +12,26 @@ class AdminUserSeeder extends Seeder
     public function run(): void
     {
         if (app()->isProduction()) {
+            $email = env('INITIAL_ADMIN_EMAIL');
+            $password = env('INITIAL_ADMIN_PASSWORD');
+
+            if (blank($email) || blank($password)) {
+                $this->command?->warn('Admin production dilewati. Isi INITIAL_ADMIN_EMAIL dan INITIAL_ADMIN_PASSWORD di environment server untuk membuat akun awal.');
+
+                return;
+            }
+
+            User::query()->firstOrCreate(
+                ['email' => $email],
+                [
+                    'name' => env('INITIAL_ADMIN_NAME', 'Admin KerjaJambi'),
+                    'password' => Hash::make($password),
+                    'role' => UserRole::Admin,
+                    'is_active' => true,
+                    'email_verified_at' => now(),
+                ]
+            );
+
             return;
         }
 
