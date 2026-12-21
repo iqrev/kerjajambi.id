@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek KerjaJambi dicatat di file ini.
 
+## [1.1.4] - 2026-12-20
+
+### Diperbaiki
+- Menyertakan hasil build Vite pada deployment Git agar Laravel menemukan manifest aset production.
+
 ## [1.1.3] - 2026-12-20
 
 ### Diperbaiki
