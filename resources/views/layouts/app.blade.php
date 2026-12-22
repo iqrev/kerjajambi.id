@@ -19,17 +19,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="light dark">
+    <meta name="color-scheme" content="light">
     <script>
         (function () {
             try {
                 var stored = localStorage.getItem('color-scheme');
                 var meta = document.querySelector('meta[name="color-scheme"]');
+                var isDark = stored === 'dark';
                 if (meta) {
-                    meta.content = stored === 'light' || stored === 'dark' ? stored : 'light dark';
+                    meta.content = isDark ? 'dark' : 'light';
                 }
-                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-                var isDark = stored ? stored === 'dark' : prefersDark;
                 document.documentElement.classList.toggle('dark', isDark);
             } catch (e) {}
         })();
@@ -127,33 +126,29 @@
                     x-data="{
                         isDark: document.documentElement.classList.contains('dark'),
                         init() {
-                            const mq = window.matchMedia('(prefers-color-scheme: dark)');
                             const sync = () => {
                                 let stored = null;
                                 try { stored = localStorage.getItem('color-scheme'); } catch (e) {}
                                 const meta = document.querySelector('meta[name=color-scheme]');
-                                if (meta) meta.content = stored === 'light' || stored === 'dark' ? stored : 'light dark';
-                                this.isDark = stored ? stored === 'dark' : mq.matches;
+                                this.isDark = stored === 'dark';
+                                if (meta) meta.content = this.isDark ? 'dark' : 'light';
                                 document.documentElement.classList.toggle('dark', this.isDark);
                             };
-                            mq.addEventListener('change', sync);
                             window.addEventListener('storage', (e) => {
                                 if (e.key === 'color-scheme') sync();
                             });
                         },
                         toggle() {
-                            const mq = window.matchMedia('(prefers-color-scheme: dark)');
                             const target = this.isDark ? 'light' : 'dark';
-                            const systemScheme = mq.matches ? 'dark' : 'light';
                             try {
-                                if (target === systemScheme) {
+                                if (target === 'light') {
                                     localStorage.removeItem('color-scheme');
                                 } else {
                                     localStorage.setItem('color-scheme', target);
                                 }
                             } catch (e) {}
                             const meta = document.querySelector('meta[name=color-scheme]');
-                            if (meta) meta.content = target === systemScheme ? 'light dark' : target;
+                            if (meta) meta.content = target;
                             this.isDark = target === 'dark';
                             document.documentElement.classList.toggle('dark', this.isDark);
                         }

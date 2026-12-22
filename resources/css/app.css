@@ -26,18 +26,11 @@
 }
 
 :root {
-    color-scheme: light dark;
-
-    &:has(> head > meta[name="color-scheme"][content="dark"]) {
-        color-scheme: dark;
-    }
-
-    &:has(> head > meta[name="color-scheme"][content="light"]) {
-        color-scheme: light;
-    }
+    color-scheme: light;
 }
 
 html.dark {
+    color-scheme: dark;
     --color-primary: #3B82F6;
     --color-primary-hover: #60A5FA;
     --color-background: #0B1120;

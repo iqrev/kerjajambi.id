@@ -10,7 +10,6 @@ use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
@@ -20,7 +19,6 @@ use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\EmbeddedSchema;
 use Filament\Schemas\Components\Form;
 use Filament\Schemas\Components\Section;
-use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Facades\DB;
@@ -115,17 +113,10 @@ class HomeSponsorRailsPage extends Page
      */
     private function panelFields(string $prefix): array
     {
-        $statusField = "{$prefix}_status";
-
         return [
-            Select::make($statusField)
-                ->label('Status Penayangan')
-                ->options(collect(SponsorStatus::cases())->mapWithKeys(fn (SponsorStatus $status): array => [$status->value => $status->label()]))
-                ->default(SponsorStatus::Paused->value)
-                ->required(),
             TextInput::make("{$prefix}_name")
                 ->label('Nama Sponsor')
-                ->required(fn (Get $get): bool => $get($statusField) === SponsorStatus::Active->value)
+                ->required()
                 ->maxLength(160),
             Textarea::make("{$prefix}_description")
                 ->label('Informasi Sponsor')
@@ -147,7 +138,7 @@ class HomeSponsorRailsPage extends Page
             TextInput::make("{$prefix}_destination_url")
                 ->label('URL Tujuan')
                 ->url()
-                ->required(fn (Get $get): bool => $get($statusField) === SponsorStatus::Active->value)
+                ->required()
                 ->maxLength(255),
             TextInput::make("{$prefix}_price")
                 ->label('Nilai Sponsor (IDR)')
@@ -158,10 +149,10 @@ class HomeSponsorRailsPage extends Page
                 ->required(),
             DateTimePicker::make("{$prefix}_start_at")
                 ->label('Mulai Tayang')
-                ->required(fn (Get $get): bool => $get($statusField) === SponsorStatus::Active->value),
+                ->required(),
             DateTimePicker::make("{$prefix}_end_at")
                 ->label('Selesai Tayang')
-                ->required(fn (Get $get): bool => $get($statusField) === SponsorStatus::Active->value),
+                ->required(),
         ];
     }
 
@@ -173,7 +164,6 @@ class HomeSponsorRailsPage extends Page
         $sponsor = $this->sponsorForPlacement($placement);
 
         return [
-            "{$prefix}_status" => $sponsor?->status->value ?? SponsorStatus::Paused->value,
             "{$prefix}_name" => $sponsor?->name ?? '',
             "{$prefix}_description" => $sponsor?->description ?? '',
             "{$prefix}_logo" => $sponsor?->logo,
@@ -191,10 +181,9 @@ class HomeSponsorRailsPage extends Page
     private function savePanel(string $prefix, SponsorPlacement $placement, array $state, AuditLogService $audit): void
     {
         $sponsor = $this->sponsorForPlacement($placement);
-        $status = SponsorStatus::tryFrom((string) ($state["{$prefix}_status"] ?? '')) ?? SponsorStatus::Paused;
         $name = trim((string) ($state["{$prefix}_name"] ?? ''));
 
-        if ($sponsor === null && $status !== SponsorStatus::Active && $name === '') {
+        if ($sponsor === null && $name === '') {
             return;
         }
 
@@ -220,7 +209,7 @@ class HomeSponsorRailsPage extends Page
             'start_at' => $state["{$prefix}_start_at"] ?? $sponsor?->start_at ?? now(),
             'end_at' => $state["{$prefix}_end_at"] ?? $sponsor?->end_at ?? now()->addMonth(),
             'price' => (int) ($state["{$prefix}_price"] ?? 0),
-            'status' => $status,
+            'status' => $sponsor?->status ?? SponsorStatus::Paused,
         ];
 
         if ($sponsor === null) {

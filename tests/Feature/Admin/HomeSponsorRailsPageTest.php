@@ -15,19 +15,17 @@ class HomeSponsorRailsPageTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_admin_can_manage_left_and_right_rail_panels_independently(): void
+    public function test_admin_can_manage_left_and_right_rail_panels_and_new_sponsors_start_paused(): void
     {
         $admin = User::factory()->admin()->create();
 
         Livewire::actingAs($admin)
             ->test(HomeSponsorRailsPage::class)
-            ->set('data.left_status', SponsorStatus::Active->value)
             ->set('data.left_name', 'Sponsor Panel Kiri')
             ->set('data.left_description', 'Iklan sisi kiri.')
             ->set('data.left_destination_url', 'https://example.com/kiri')
             ->set('data.left_start_at', now()->subDay()->format('Y-m-d H:i:s'))
             ->set('data.left_end_at', now()->addDays(30)->format('Y-m-d H:i:s'))
-            ->set('data.right_status', SponsorStatus::Active->value)
             ->set('data.right_name', 'Sponsor Panel Kanan')
             ->set('data.right_description', 'Iklan sisi kanan.')
             ->set('data.right_destination_url', 'https://example.com/kanan')
@@ -39,12 +37,12 @@ class HomeSponsorRailsPageTest extends TestCase
         $this->assertDatabaseHas('sponsors', [
             'name' => 'Sponsor Panel Kiri',
             'placement' => SponsorPlacement::LeftRail->value,
-            'status' => SponsorStatus::Active->value,
+            'status' => SponsorStatus::Paused->value,
         ]);
         $this->assertDatabaseHas('sponsors', [
             'name' => 'Sponsor Panel Kanan',
             'placement' => SponsorPlacement::RightRail->value,
-            'status' => SponsorStatus::Active->value,
+            'status' => SponsorStatus::Paused->value,
         ]);
         $this->assertDatabaseHas('audit_logs', ['action' => 'sponsor.rail_created']);
     }

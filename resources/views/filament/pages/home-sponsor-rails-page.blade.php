@@ -1,6 +1,6 @@
 <x-filament-panels::page>
     <p class="mb-4 text-sm text-gray-600 dark:text-gray-300">
-        Atur panel kiri dan kanan secara terpisah. Status selain Aktif membuat panel tidak ditayangkan.
+        Atur materi panel kiri dan kanan di sini. Status tayang dikelola dari tabel Sponsor dan Partner.
     </p>
 
     {{ $this->content }}

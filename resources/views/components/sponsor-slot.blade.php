@@ -9,8 +9,8 @@
 
     $slotEnabled = $placementEnum ? \App\Models\Setting::isAdSlotEnabled($placementEnum) : false;
 
-    $sponsor = $slotEnabled
-        ? \App\Models\Sponsor::query()->activeForPlacement($placement)->first()
+    $sponsor = $placementEnum
+        ? \App\Models\Sponsor::query()->activeForPlacement($placementEnum)->first()
         : null;
 
     if ($sponsor) {
@@ -37,7 +37,7 @@
     $waAdUrl = 'https://wa.me/'.$waDigits.'?text='.rawurlencode($waMessage);
 @endphp
 
-@if ($slotEnabled)
+@if ($sponsor || $slotEnabled)
     @if ($sponsor)
         @php
             $bannerImage = $sponsor->banner ?: $sponsor->logo;

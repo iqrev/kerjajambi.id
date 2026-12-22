@@ -2,6 +2,16 @@
 
 Semua perubahan penting pada proyek KerjaJambi dicatat di file ini.
 
+## [1.2.17] - 2026-12-22
+
+### Diubah
+- Status sponsor dikelola dari tabel Sponsor dan Partner, tidak lagi dari Pengaturan Sistem.
+
+## [1.2.16] - 2026-12-22
+
+### Diubah
+- Tema bawaan situs menggunakan mode terang dan tetap mengikuti pilihan tema yang disimpan pengunjung.
+
 ## [1.2.15] - 2026-12-22
 
 ### Diubah

@@ -53,14 +53,6 @@ class SettingsPage extends Page
             'ai_enabled' => Setting::isAiEnabled(),
             'cv_enabled' => Setting::isCvEnabled(),
             'maintenance_mode' => Setting::isMaintenanceEnabled(),
-            'ad_slot_homepage_enabled' => Setting::isAdSlotEnabled('homepage'),
-            'ad_slot_job_listing_top_enabled' => Setting::isAdSlotEnabled('job_listing_top'),
-            'ad_slot_job_listing_in_feed_enabled' => Setting::isAdSlotEnabled('job_listing_in_feed'),
-            'ad_slot_job_listing_enabled' => Setting::isAdSlotEnabled('job_listing'),
-            'ad_slot_job_detail_enabled' => Setting::isAdSlotEnabled('job_detail'),
-            'ad_slot_article_detail_enabled' => Setting::isAdSlotEnabled('article_detail'),
-            'ad_slot_left_rail_enabled' => Setting::isAdSlotEnabled('left_rail'),
-            'ad_slot_right_rail_enabled' => Setting::isAdSlotEnabled('right_rail'),
             'seo_site_title' => (string) Setting::getValue('seo_site_title', 'KerjaJambi | Lowongan Kerja Provinsi Jambi Terbaru & Terpercaya'),
             'seo_meta_description' => (string) Setting::getValue('seo_meta_description', ''),
             'contact_email' => (string) Setting::getValue('contact_email', 'halo@kerjajambi.id'),
@@ -94,27 +86,6 @@ class SettingsPage extends Page
                     ->schema([
                         Toggle::make('maintenance_mode')
                             ->label('Aktifkan Mode Maintenance'),
-                    ]),
-                Section::make('Kontrol Space Iklan (On / Off per Posisi)')
-                    ->description('Matikan toggle jika tidak ingin menampilkan iklan maupun thumbnail placeholder di posisi tersebut.')
-                    ->columns(2)
-                    ->schema([
-                        Toggle::make('ad_slot_homepage_enabled')
-                            ->label('Beranda Bawah (1600 x 200 px)'),
-                        Toggle::make('ad_slot_job_listing_top_enabled')
-                            ->label('Daftar Loker Atas (728 x 90 px)'),
-                        Toggle::make('ad_slot_job_listing_in_feed_enabled')
-                            ->label('Tengah Daftar Loker / In-Feed (728 x 120 px)'),
-                        Toggle::make('ad_slot_job_listing_enabled')
-                            ->label('Sidebar Daftar Loker (300 x 250 px)'),
-                        Toggle::make('ad_slot_job_detail_enabled')
-                            ->label('Sidebar Detail Loker (300 x 250 px)'),
-                        Toggle::make('ad_slot_article_detail_enabled')
-                            ->label('Halaman Blog & Artikel (728 x 90 px)'),
-                        Toggle::make('ad_slot_left_rail_enabled')
-                            ->label('Rail Iklan Kiri, desktop (160 x 600 px)'),
-                        Toggle::make('ad_slot_right_rail_enabled')
-                            ->label('Rail Iklan Kanan, desktop (160 x 600 px)'),
                     ]),
                 Section::make('SEO Beranda & Direktori')
                     ->schema([
@@ -205,14 +176,6 @@ class SettingsPage extends Page
             'ai_enabled' => ['features', 'boolean'],
             'cv_enabled' => ['features', 'boolean'],
             'maintenance_mode' => ['system', 'boolean'],
-            'ad_slot_homepage_enabled' => ['ads', 'boolean'],
-            'ad_slot_job_listing_top_enabled' => ['ads', 'boolean'],
-            'ad_slot_job_listing_in_feed_enabled' => ['ads', 'boolean'],
-            'ad_slot_job_listing_enabled' => ['ads', 'boolean'],
-            'ad_slot_job_detail_enabled' => ['ads', 'boolean'],
-            'ad_slot_article_detail_enabled' => ['ads', 'boolean'],
-            'ad_slot_left_rail_enabled' => ['ads', 'boolean'],
-            'ad_slot_right_rail_enabled' => ['ads', 'boolean'],
             'seo_site_title' => ['seo', 'string'],
             'seo_meta_description' => ['seo', 'string'],
             'contact_email' => ['contact', 'string'],

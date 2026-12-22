@@ -6,6 +6,7 @@ use App\Enums\SponsorPlacement;
 use App\Enums\SponsorStatus;
 use App\Filament\Resources\Sponsors\Pages\ManageSponsors;
 use App\Models\Sponsor;
+use App\Services\Sponsor\SponsorStatusService;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
@@ -18,6 +19,7 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use UnitEnum;
@@ -79,11 +81,6 @@ class SponsorResource extends Resource
                     ->prefix('Rp')
                     ->default(0)
                     ->required(),
-                Select::make('status')
-                    ->label('Status')
-                    ->options(collect(SponsorStatus::cases())->mapWithKeys(fn (SponsorStatus $s) => [$s->value => $s->label()]))
-                    ->default(SponsorStatus::Active->value)
-                    ->required(),
                 DateTimePicker::make('start_at')
                     ->label('Mulai Tayang')
                     ->required(),
@@ -98,6 +95,15 @@ class SponsorResource extends Resource
         return $table
             ->defaultSort('start_at', 'desc')
             ->columns([
+                ToggleColumn::make('is_active')
+                    ->label('Aktif')
+                    ->state(fn (Sponsor $record): bool => $record->status === SponsorStatus::Active)
+                    ->updateStateUsing(function (Sponsor $record, bool $state, SponsorStatusService $statusService): bool {
+                        $statusService->setActive($record, $state, auth()->user());
+
+                        return $state;
+                    })
+                    ->authorize('update'),
                 TextColumn::make('name')
                     ->label('Nama Sponsor atau Partner')
                     ->searchable()
