@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Sponsors\Pages;
 
 use App\Enums\SponsorStatus;
 use App\Filament\Resources\Sponsors\SponsorResource;
+use App\Filament\Widgets\SponsorPlacementsWidget;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ManageRecords;
 
@@ -20,5 +21,15 @@ class ManageSponsors extends ManageRecords
                     'status' => SponsorStatus::Paused->value,
                 ]),
         ];
+    }
+
+    protected function getHeaderWidgets(): array
+    {
+        return [SponsorPlacementsWidget::class];
+    }
+
+    public function getHeaderWidgetsColumns(): int|array
+    {
+        return 1;
     }
 }

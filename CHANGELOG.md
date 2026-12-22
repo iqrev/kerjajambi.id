@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek KerjaJambi dicatat di file ini.
 
+## [1.2.18] - 2026-12-22
+
+### Ditambahkan
+- Tabel sponsor menampilkan semua penempatan, termasuk slot yang belum memiliki sponsor.
+
 ## [1.2.17] - 2026-12-22
 
 ### Diubah
