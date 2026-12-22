@@ -12,6 +12,7 @@ use Filament\Actions\CreateAction;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ManageRecords;
 use Filament\Support\Icons\Heroicon;
@@ -53,6 +54,10 @@ class ManageJobs extends ManageRecords
                         ->label('Atau Tempel Teks JSON di Sini')
                         ->rows(8)
                         ->placeholder('[{"company_name": "...", "title": "..."}]'),
+                    Toggle::make('preview_only')
+                        ->label('Pratinjau saja, jangan simpan data')
+                        ->default(true)
+                        ->helperText('Periksa kelengkapan dan lokasi Jambi terlebih dahulu.'),
                 ])
                 ->action(function (array $data, BulkJobImportService $importer, AuditLogService $audit): void {
                     $status = JobStatus::tryFrom((string) ($data['target_status'] ?? '')) ?? JobStatus::PendingReview;
@@ -82,6 +87,19 @@ class ManageJobs extends ManageRecords
                             return;
                         }
 
+                        $preview = $importer->previewRows($rows);
+                        if ($data['preview_only'] ?? true) {
+                            $details = $preview['reasons'] === [] ? '' : "\n".implode("\n", $preview['reasons']);
+                            Notification::make()
+                                ->warning()
+                                ->title("Pratinjau: {$preview['accepted']} diterima, {$preview['rejected']} ditolak dari {$preview['total']} baris.")
+                                ->body($details !== '' ? $details : 'Semua baris memiliki judul, perusahaan, dan lokasi Jambi yang dapat dipastikan.')
+                                ->persistent()
+                                ->send();
+
+                            return;
+                        }
+
                         $result = $importer->importRows($rows, $status, auth()->id());
 
                         $audit->record(
@@ -95,7 +113,7 @@ class ManageJobs extends ManageRecords
 
                         Notification::make()
                             ->success()
-                            ->title("Berhasil mengimpor {$result['imported']} lowongan ({$result['logos_saved']} logo tersimpan, {$result['skipped']} dilewati).")
+                            ->title("Impor selesai: {$result['imported']} lowongan tersimpan, {$result['logos_saved']} logo diunduh, {$result['rejected']} baris ditolak karena data wajib atau lokasi.")
                             ->send();
                     } catch (Throwable $e) {
                         Notification::make()

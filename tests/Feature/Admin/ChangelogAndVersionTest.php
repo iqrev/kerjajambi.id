@@ -46,4 +46,38 @@ class ChangelogAndVersionTest extends TestCase
             ->get('/admin/changelog')
             ->assertForbidden();
     }
+
+    public function test_admin_sees_current_release_popup_once_per_version(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $version = (string) config('kerjajambi.app.version');
+        $settingKey = 'admin_changelog_seen_'.$admin->id;
+
+        $this->actingAs($admin)
+            ->get('/admin')
+            ->assertOk()
+            ->assertSee('Yang baru di KerjaJambi v'.$version)
+            ->assertSee('Admin menerima popup berisi catatan changelog');
+
+        $this->assertDatabaseHas('settings', [
+            'key' => $settingKey,
+            'value' => $version,
+        ]);
+
+        $this->actingAs($admin)
+            ->get('/admin')
+            ->assertOk()
+            ->assertDontSee('Yang baru di KerjaJambi v'.$version);
+    }
+
+    public function test_moderator_does_not_see_admin_release_popup(): void
+    {
+        $moderator = User::factory()->moderator()->create();
+        $version = (string) config('kerjajambi.app.version');
+
+        $this->actingAs($moderator)
+            ->get('/admin')
+            ->assertOk()
+            ->assertDontSee('Yang baru di KerjaJambi v'.$version);
+    }
 }

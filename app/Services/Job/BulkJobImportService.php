@@ -68,7 +68,16 @@ class BulkJobImportService
         }
 
         if (array_is_list($decoded) === false) {
-            $decoded = [$decoded];
+            foreach (['jobs', 'lowongan', 'data'] as $wrapperKey) {
+                if (isset($decoded[$wrapperKey]) && is_array($decoded[$wrapperKey]) && array_is_list($decoded[$wrapperKey])) {
+                    $decoded = $decoded[$wrapperKey];
+                    break;
+                }
+            }
+
+            if (array_is_list($decoded) === false) {
+                $decoded = [$decoded];
+            }
         }
 
         return array_values(array_filter($decoded, 'is_array'));
@@ -84,6 +93,8 @@ class BulkJobImportService
         ?int $createdBy = null,
         bool $downloadLogos = true,
     ): array {
+        $preview = $this->previewRows($rows);
+        $rows = $preview['accepted_rows'];
         $imported = 0;
         $skipped = 0;
         $logosSaved = 0;
@@ -112,6 +123,10 @@ class BulkJobImportService
                 $address = $this->nullIfEmpty($row['address'] ?? null) ?? $regency ?? 'Kota Jambi';
 
                 $districtId = $this->resolveDistrictId($districtName, $regency, $address);
+                if ($districtId === null) {
+                    $skipped++;
+                    continue;
+                }
                 $categoryId = $this->resolveCategoryId($this->nullIfEmpty($row['category'] ?? null));
 
                 $companySlug = Str::slug($companyName) ?: 'perusahaan-'.Str::random(5);
@@ -209,9 +224,72 @@ class BulkJobImportService
 
         return [
             'imported' => $imported,
-            'skipped' => $skipped,
+            'skipped' => $skipped + $preview['rejected'],
             'logos_saved' => $logosSaved,
+            'rejected' => $preview['rejected'],
         ];
+    }
+
+    /**
+     * Validate required fields and confirm that each row has a resolvable Jambi location.
+     *
+     * @param  list<array<string, mixed>>  $rows
+     * @return array{total: int, accepted: int, rejected: int, accepted_rows: list<array<string, mixed>>, reasons: list<string>}
+     */
+    public function previewRows(array $rows): array
+    {
+        $acceptedRows = [];
+        $reasons = [];
+
+        foreach ($rows as $index => $row) {
+            $title = $this->nullIfEmpty($row['title'] ?? null);
+            $companyName = $this->nullIfEmpty($row['company_name'] ?? null);
+            $districtName = $this->nullIfEmpty($row['district_name'] ?? null);
+            $regency = $this->nullIfEmpty($row['regency_name'] ?? null);
+            $address = $this->nullIfEmpty($row['address'] ?? null);
+
+            if ($title === null || $companyName === null) {
+                $reasons[] = 'Baris '.($index + 2).': nama perusahaan atau judul lowongan kosong.';
+                continue;
+            }
+
+            $locationText = strtolower(implode(' ', array_filter([$districtName, $regency, $address])));
+            if ($this->containsOutOfJambiLocation($locationText)) {
+                $reasons[] = 'Baris '.($index + 2).': lokasi menyebut wilayah di luar Provinsi Jambi.';
+                continue;
+            }
+
+            if ($this->resolveDistrictId($districtName, $regency, $address) === null) {
+                $reasons[] = 'Baris '.($index + 2).': lokasi tidak cukup jelas atau tidak cocok dengan wilayah Jambi.';
+                continue;
+            }
+
+            $acceptedRows[] = $row;
+        }
+
+        return [
+            'total' => count($rows),
+            'accepted' => count($acceptedRows),
+            'rejected' => count($rows) - count($acceptedRows),
+            'accepted_rows' => $acceptedRows,
+            'reasons' => array_slice($reasons, 0, 10),
+        ];
+    }
+
+    private function containsOutOfJambiLocation(string $location): bool
+    {
+        foreach ([
+            'bengkulu', 'sumatera selatan', 'sumsel', 'palembang', 'lampung', 'sumatera barat', 'sumbar',
+            'sumatera utara', 'sumut', 'medan', 'aceh', 'riau', 'kepulauan riau', 'kepri', 'jakarta', 'dki jakarta',
+            'jawa barat', 'jawa tengah', 'jawa timur', 'banten', 'yogyakarta', 'kalimantan', 'pontianak', 'samarinda',
+            'sulawesi', 'makassar', 'papua', 'bali', 'ntb', 'ntt', 'maluku', 'gorontalo', 'manado',
+        ] as $outside) {
+            if (str_contains($location, $outside)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private function nullIfEmpty(mixed $val): ?string
@@ -249,7 +327,7 @@ class BulkJobImportService
         return EducationLevel::tryFrom(strtolower($raw))?->value ?? EducationLevel::Any->value;
     }
 
-    private function resolveDistrictId(?string $districtName, ?string $regencyName, ?string $address): int
+    private function resolveDistrictId(?string $districtName, ?string $regencyName, ?string $address): ?int
     {
         if ($districtName !== null) {
             $direct = District::query()->where('name', 'like', '%'.$districtName.'%')->first();
@@ -297,9 +375,11 @@ class BulkJobImportService
             }
         }
 
-        return District::query()->where('name', 'like', '%Pasar Jambi%')->value('id')
-            ?? District::query()->value('id')
-            ?? 1;
+        if (str_contains($joined, 'provinsi jambi') || preg_match('/\bjambi\b/', $joined) === 1) {
+            return District::query()->where('name', 'like', '%Pasar Jambi%')->value('id');
+        }
+
+        return null;
     }
 
     private function resolveCategoryId(?string $categoryName): int

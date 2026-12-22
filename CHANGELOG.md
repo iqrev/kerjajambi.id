@@ -2,10 +2,35 @@
 
 Semua perubahan penting pada proyek KerjaJambi dicatat di file ini.
 
+## [1.2.15] - 2026-12-22
+
+### Diubah
+- Tabel lowongan menampilkan waktu data ditambahkan dan diurutkan terbaru lebih dahulu secara bawaan.
+
+## [1.2.14] - 2026-12-22
+
+### Diperbaiki
+- Importer JSON dapat membaca daftar lowongan langsung maupun yang dibungkus dalam properti `jobs`, `lowongan`, atau `data`.
+
+## [1.2.13] - 2026-12-22
+
+### Ditambahkan
+- Admin menerima popup berisi catatan changelog satu kali saat pertama membuka panel di versi baru.
+
 ## [1.2.12] - 2026-12-22
 
 ### Diperbaiki
 - Impor lowongan mencatat audit sebagai aksi kolektif pada model lowongan, sehingga tidak gagal saat tidak ada satu record model yang mewakili seluruh hasil impor.
+
+## [1.2.11] - 2026-12-21
+
+### Ditambahkan
+- Impor lowongan menyediakan pratinjau sebelum penyimpanan, menolak lokasi luar Jambi, dan tidak lagi menebak lokasi yang tidak dikenal sebagai Pasar Jambi.
+
+## [1.2.10] - 2026-12-21
+
+### Diubah
+- Production seeder mengganti seluruh lowongan dengan satu lowongan Internship IDX Jambi; data lama di-soft-delete dan riwayatnya tetap tersimpan.
 
 ## [1.2.9] - 2026-12-21
 

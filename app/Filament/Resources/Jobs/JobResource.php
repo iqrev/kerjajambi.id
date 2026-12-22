@@ -328,6 +328,10 @@ class JobResource extends Resource
                     ->label('Perusahaan')
                     ->searchable()
                     ->sortable(),
+                TextColumn::make('created_at')
+                    ->label('Ditambahkan')
+                    ->dateTime('d M Y H:i')
+                    ->sortable(),
                 TextColumn::make('district.name')
                     ->label('Kecamatan')
                     ->sortable(),

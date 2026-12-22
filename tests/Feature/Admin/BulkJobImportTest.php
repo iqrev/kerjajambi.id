@@ -70,4 +70,44 @@ class BulkJobImportTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         app(BulkJobImportService::class)->parseJsonContent('{not valid json');
     }
+
+    public function test_bulk_import_parses_jobs_from_wrapped_json_file(): void
+    {
+        $rows = app(BulkJobImportService::class)->parseJsonContent(json_encode([
+            'dataset' => 'jambi_job_candidates',
+            'jobs' => [
+                ['company_name' => 'Boule Bakery', 'title' => 'Baker', 'regency_name' => 'Kota Jambi'],
+                ['company_name' => 'AGM Cellular', 'title' => 'Crew Store', 'regency_name' => 'Kota Jambi'],
+            ],
+        ], JSON_THROW_ON_ERROR));
+
+        $this->assertCount(2, $rows);
+        $this->assertSame('Baker', $rows[0]['title']);
+        $this->assertSame('Crew Store', $rows[1]['title']);
+    }
+
+    public function test_bulk_import_preview_rejects_locations_outside_jambi_and_uncertain_locations(): void
+    {
+        $preview = app(BulkJobImportService::class)->previewRows([
+            ['company_name' => 'Perusahaan Bengkulu', 'title' => 'Programmer', 'regency_name' => 'Bengkulu'],
+            ['company_name' => 'Perusahaan Jambi', 'title' => 'Kasir', 'regency_name' => 'Kota Jambi'],
+            ['company_name' => 'Perusahaan Misteri', 'title' => 'Admin', 'regency_name' => 'Kota Tidak Dikenal'],
+        ]);
+
+        $this->assertSame(3, $preview['total']);
+        $this->assertSame(1, $preview['accepted']);
+        $this->assertSame(2, $preview['rejected']);
+        $this->assertCount(1, $preview['accepted_rows']);
+    }
+
+    public function test_bulk_import_skips_out_of_province_rows(): void
+    {
+        $result = app(BulkJobImportService::class)->importRows([
+            ['company_name' => 'Perusahaan Bengkulu', 'title' => 'Programmer', 'regency_name' => 'Bengkulu'],
+        ], JobStatus::PendingReview, null, false);
+
+        $this->assertSame(0, $result['imported']);
+        $this->assertSame(1, $result['rejected']);
+        $this->assertDatabaseMissing('jobs', ['title' => 'Programmer']);
+    }
 }

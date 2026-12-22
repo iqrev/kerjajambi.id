@@ -41,6 +41,15 @@ class ProductionContentSeeder extends Seeder
                 $companyIds[$company->slug] = $company->id;
             }
 
+            Job::query()->update([
+                'status' => JobStatus::Expired->value,
+                'is_featured' => false,
+                'featured_until' => null,
+                'expires_at' => now(),
+                'updated_at' => now(),
+            ]);
+            Job::query()->delete();
+
             foreach ($data['jobs'] as $item) {
                 $companySlug = $item['company'];
                 $categorySlug = $item['category'];
@@ -72,24 +81,6 @@ class ProductionContentSeeder extends Seeder
                 if ($job->trashed()) {
                     $job->restore();
                 }
-            }
-
-            $retiredJobSlugs = $data['retired_job_slugs'] ?? [];
-            if ($retiredJobSlugs !== []) {
-                Job::withTrashed()
-                    ->whereIn('slug', $retiredJobSlugs)
-                    ->update([
-                        'status' => JobStatus::Expired->value,
-                        'is_featured' => false,
-                        'featured_until' => null,
-                        'expires_at' => now(),
-                        'updated_at' => now(),
-                    ]);
-
-                Job::withTrashed()
-                    ->whereIn('slug', $retiredJobSlugs)
-                    ->whereNull('deleted_at')
-                    ->delete();
             }
 
             foreach ($data['sponsors'] as $item) {
