@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek KerjaJambi dicatat di file ini.
 
+## [1.2.12] - 2026-12-22
+
+### Diperbaiki
+- Impor lowongan mencatat audit sebagai aksi kolektif pada model lowongan, sehingga tidak gagal saat tidak ada satu record model yang mewakili seluruh hasil impor.
+
 ## [1.2.9] - 2026-12-21
 
 ### Diperbaiki

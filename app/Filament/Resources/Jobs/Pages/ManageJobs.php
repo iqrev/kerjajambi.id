@@ -86,7 +86,8 @@ class ManageJobs extends ManageRecords
 
                         $audit->record(
                             action: 'job.bulk_imported',
-                            model: null,
+                            // Bulk import targets Job records as a collection without one model ID.
+                            model: new Job(),
                             oldValues: [],
                             newValues: array_merge($result, ['status' => $status->value]),
                             actor: auth()->user(),
