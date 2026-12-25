@@ -10,6 +10,8 @@ use Filament\Widgets\TableWidget;
 
 class SponsorPlacementsWidget extends TableWidget
 {
+    protected static bool $isDiscovered = false;
+
     public function table(Table $table): Table
     {
         return $table
