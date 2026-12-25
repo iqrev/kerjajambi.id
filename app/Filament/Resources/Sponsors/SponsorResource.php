@@ -8,8 +8,7 @@ use App\Filament\Resources\Sponsors\Pages\ManageSponsors;
 use App\Models\Sponsor;
 use App\Services\Sponsor\SponsorStatusService;
 use BackedEnum;
-use Filament\Actions\DeleteAction;
-use Filament\Actions\EditAction;
+use Filament\Actions\Action;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
@@ -93,57 +92,137 @@ class SponsorResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->defaultSort('start_at', 'desc')
+            ->paginated(false)
+            ->searchable()
+            ->recordUrl(fn (): ?string => null)
+            ->recordAction(fn (): ?string => null)
+            ->records(function (?string $search = null, array $filters = []): array {
+                $grouped = Sponsor::query()
+                    ->orderByDesc('start_at')
+                    ->get()
+                    ->groupBy(fn (Sponsor $sponsor): string => $sponsor->placement->value);
+
+                $placementFilter = $filters['placement']['value'] ?? null;
+                $statusFilter = $filters['status']['value'] ?? null;
+                $needle = filled($search) ? mb_strtolower(trim($search)) : null;
+
+                $records = [];
+
+                foreach (SponsorPlacement::cases() as $placement) {
+                    if ($placementFilter !== null && $placementFilter !== '' && $placement->value !== $placementFilter) {
+                        continue;
+                    }
+
+                    $sponsors = $grouped->get($placement->value);
+
+                    if ($sponsors === null || $sponsors->isEmpty()) {
+                        $row = [
+                            'sponsor_id' => null,
+                            'is_active' => false,
+                            'name' => null,
+                            'placement' => $placement,
+                            'placement_label' => $placement->label(),
+                            'status_value' => 'empty',
+                            'status_label' => 'Kosong',
+                            'status_color' => 'gray',
+                            'price' => null,
+                            'impressions_count' => null,
+                            'clicks_count' => null,
+                            'ctr' => null,
+                            'start_at' => null,
+                            'end_at' => null,
+                        ];
+
+                        if (static::matchesTableFilters($row, $statusFilter, $needle)) {
+                            $records["empty-{$placement->value}"] = $row;
+                        }
+
+                        continue;
+                    }
+
+                    foreach ($sponsors as $sponsor) {
+                        $row = [
+                            'sponsor_id' => $sponsor->id,
+                            'is_active' => $sponsor->status === SponsorStatus::Active,
+                            'name' => $sponsor->name,
+                            'placement' => $placement,
+                            'placement_label' => $placement->label(),
+                            'status_value' => $sponsor->status->value,
+                            'status_label' => $sponsor->status->label(),
+                            'status_color' => $sponsor->status->color(),
+                            'price' => $sponsor->price,
+                            'impressions_count' => $sponsor->impressions_count,
+                            'clicks_count' => $sponsor->clicks_count,
+                            'ctr' => $sponsor->ctrPercentage(),
+                            'start_at' => $sponsor->start_at,
+                            'end_at' => $sponsor->end_at,
+                        ];
+
+                        if (static::matchesTableFilters($row, $statusFilter, $needle)) {
+                            $records["sponsor-{$sponsor->id}"] = $row;
+                        }
+                    }
+                }
+
+                return $records;
+            })
             ->columns([
                 ToggleColumn::make('is_active')
                     ->label('Aktif')
-                    ->state(fn (Sponsor $record): bool => $record->status === SponsorStatus::Active)
-                    ->updateStateUsing(function (Sponsor $record, bool $state, SponsorStatusService $statusService): bool {
-                        $statusService->setActive($record, $state, auth()->user());
+                    ->disabled(fn (array $record): bool => $record['sponsor_id'] === null || ! (auth()->user()?->isAdmin() ?? false))
+                    ->updateStateUsing(function (array $record, bool $state, SponsorStatusService $statusService): bool {
+                        if ($record['sponsor_id'] === null) {
+                            return false;
+                        }
+
+                        $sponsor = Sponsor::find($record['sponsor_id']);
+
+                        if (! $sponsor instanceof Sponsor) {
+                            return false;
+                        }
+
+                        $statusService->setActive($sponsor, $state, auth()->user());
 
                         return $state;
-                    })
-                    ->authorize('update'),
-                TextColumn::make('name')
-                    ->label('Nama Sponsor atau Partner')
-                    ->searchable()
-                    ->sortable(),
+                    }),
                 TextColumn::make('placement')
                     ->label('Penempatan')
                     ->badge()
                     ->formatStateUsing(fn (SponsorPlacement $state): string => $state->label())
                     ->color(fn (SponsorPlacement $state): string => $state->color()),
-                TextColumn::make('status')
+                TextColumn::make('name')
+                    ->label('Nama Sponsor atau Partner')
+                    ->placeholder('Belum ada sponsor'),
+                TextColumn::make('status_label')
                     ->label('Status')
                     ->badge()
-                    ->formatStateUsing(fn (SponsorStatus $state): string => $state->label())
-                    ->color(fn (SponsorStatus $state): string => $state->color()),
+                    ->color(fn (array $record): string => $record['status_color']),
                 TextColumn::make('price')
                     ->label('Nilai')
                     ->money('IDR', locale: 'id')
-                    ->sortable(),
+                    ->placeholder('-'),
                 TextColumn::make('impressions_count')
                     ->label('Tayangan')
                     ->numeric(locale: 'id')
-                    ->sortable()
+                    ->placeholder('-')
                     ->alignEnd(),
                 TextColumn::make('clicks_count')
                     ->label('Klik')
                     ->numeric(locale: 'id')
-                    ->sortable()
+                    ->placeholder('-')
                     ->alignEnd(),
                 TextColumn::make('ctr')
                     ->label('CTR')
-                    ->state(fn (Sponsor $record): string => $record->ctrPercentage())
+                    ->placeholder('-')
                     ->alignEnd(),
                 TextColumn::make('start_at')
                     ->label('Mulai')
                     ->dateTime('d M Y')
-                    ->sortable(),
+                    ->placeholder('-'),
                 TextColumn::make('end_at')
                     ->label('Berakhir')
                     ->dateTime('d M Y')
-                    ->sortable(),
+                    ->placeholder('-'),
             ])
             ->filters([
                 SelectFilter::make('placement')
@@ -151,12 +230,82 @@ class SponsorResource extends Resource
                     ->options(collect(SponsorPlacement::cases())->mapWithKeys(fn (SponsorPlacement $p) => [$p->value => $p->label()])),
                 SelectFilter::make('status')
                     ->label('Status')
-                    ->options(collect(SponsorStatus::cases())->mapWithKeys(fn (SponsorStatus $s) => [$s->value => $s->label()])),
+                    ->options([
+                        ...collect(SponsorStatus::cases())->mapWithKeys(fn (SponsorStatus $s) => [$s->value => $s->label()])->all(),
+                        'empty' => 'Kosong',
+                    ]),
             ])
             ->recordActions([
-                EditAction::make(),
-                DeleteAction::make(),
+                Action::make('fill')
+                    ->label('Isi Sponsor')
+                    ->icon(Heroicon::OutlinedPlus)
+                    ->color('primary')
+                    ->visible(fn (array $record): bool => $record['sponsor_id'] === null && (auth()->user()?->isAdmin() ?? false))
+                    ->fillForm(fn (array $record): array => [
+                        'placement' => $record['placement']->value,
+                        'price' => 0,
+                    ])
+                    ->schema(fn (Schema $schema): Schema => static::form($schema))
+                    ->action(function (array $data): void {
+                        Sponsor::create([
+                            ...$data,
+                            'status' => SponsorStatus::Paused->value,
+                        ]);
+                    }),
+                Action::make('edit')
+                    ->label('Ubah')
+                    ->icon(Heroicon::OutlinedPencilSquare)
+                    ->visible(fn (array $record): bool => $record['sponsor_id'] !== null && (auth()->user()?->isAdmin() ?? false))
+                    ->fillForm(function (array $record): array {
+                        $sponsor = Sponsor::findOrFail($record['sponsor_id']);
+
+                        return [
+                            'name' => $sponsor->name,
+                            'description' => $sponsor->description,
+                            'logo' => $sponsor->logo,
+                            'banner' => $sponsor->banner,
+                            'placement' => $sponsor->placement->value,
+                            'destination_url' => $sponsor->destination_url,
+                            'price' => $sponsor->price,
+                            'start_at' => $sponsor->start_at,
+                            'end_at' => $sponsor->end_at,
+                        ];
+                    })
+                    ->schema(fn (Schema $schema): Schema => static::form($schema))
+                    ->action(function (array $record, array $data): void {
+                        $sponsor = Sponsor::findOrFail($record['sponsor_id']);
+                        $sponsor->update($data);
+                    }),
+                Action::make('delete')
+                    ->label('Hapus')
+                    ->icon(Heroicon::OutlinedTrash)
+                    ->color('danger')
+                    ->requiresConfirmation()
+                    ->visible(fn (array $record): bool => $record['sponsor_id'] !== null && (auth()->user()?->isAdmin() ?? false))
+                    ->action(function (array $record): void {
+                        Sponsor::find($record['sponsor_id'])?->delete();
+                    }),
             ]);
+    }
+
+    /**
+     * @param  array<string, mixed>  $row
+     */
+    protected static function matchesTableFilters(array $row, ?string $statusFilter, ?string $needle): bool
+    {
+        if ($statusFilter !== null && $statusFilter !== '' && $row['status_value'] !== $statusFilter) {
+            return false;
+        }
+
+        if ($needle !== null) {
+            $haystack = mb_strtolower(trim(($row['name'] ?? '').' '.$row['placement_label'].' '.$row['status_label']));
+
+            if (! str_contains($haystack, $needle)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public static function getPages(): array
